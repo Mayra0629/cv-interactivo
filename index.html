@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mayra Barbosa | Remote Software, Automation &amp; IT Engineer</title>
-<meta name="description" content="Mayra Elizabeth Barbosa Salas — Lic. en Tecnología y Tecnólogo Profesional en TI. Desarrollo remoto, automatización con Python, Apps Script, AppSheet, soporte L1-L3, drivers, actualizaciones, reparaciones y rollout NMP.">
+<title>Mayra Barbosa | Lic. en Tecnología &amp; Tecnólogo Profesional en TI</title>
+<meta name="description" content="Mayra Elizabeth Barbosa Salas — Lic. en Tecnología y Tecnólogo Profesional en Tecnologías de la Información (UDG). Experiencia en HP, Clip, UDG, Hemac, Red Jalisco, Nacional Monte de Piedad (NMP) y soporte TI integral (hardware, software, redes y automatización).">
 <meta name="author" content="Mayra Elizabeth Barbosa Salas">
 <meta name="robots" content="index, follow">
 
@@ -420,28 +420,256 @@ footer{ padding:34px 0; color:#686878; font-size:12px; border-top:1px solid rgba
 }
 
 /* =========================================================
-   CV IMPRIMIBLE A4
+   CV IMPRIMIBLE A4 — DISEÑO EJECUTIVO DE 2 COLUMNAS
 ========================================================= */
 #cv-print{ display:none; }
 @media print{
-    @page{ size:A4; margin:9mm 12mm; }
-    html, body{ background:#fff !important; color:#202020 !important; }
-    #boot, #portfolio, nav, footer{ display:none !important; }
-    #cv-print{
-        display:block !important; width:100%; color:#222 !important; background:#fff !important;
-        font-family:Arial, Helvetica, sans-serif; font-size:9.1pt; line-height:1.36;
-        -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important;
+    @page{ size:A4; margin:0; }
+    html, body{
+        background:#fff !important;
+        color:#1e293b !important;
+        width:210mm;
+        margin:0;
+        padding:0;
     }
-    .cv-header{ background:linear-gradient(135deg,#17112b 0%,#351b63 55%,#123b52 100%) !important; color:#fff !important; padding:16px 18px; border-radius:9px; margin-bottom:11px; }
-    .cv-header h1{ margin:0 0 3px; font-size:19pt; color:#fff !important; }
-    .cv-header .cv-role{ font-size:10pt; font-weight:700; color:#67e8f9 !important; }
-    .cv-header .cv-contact{ margin-top:6px; font-size:8.2pt; color:#e5e7eb !important; }
-    .cv-section-title{ font-size:9.8pt; font-weight:800; color:#6d28d9 !important; border-bottom:2px solid #22d3ee !important; padding-bottom:2px; margin:9px 0 5px; }
-    .cv-job{ margin-bottom:6px; padding:5px 9px; border-left:3px solid #8b5cf6 !important; background:#faf8ff !important; break-inside:avoid; }
-    .cv-job ul{ margin:3px 0 0 15px; }
-    .cv-skills{ display:flex; flex-wrap:wrap; gap:4px; margin-top:3px; }
-    .cv-skill{ padding:2.5px 6px; border-radius:4px; background:#f1e8ff !important; border:1px solid #c084fc !important; color:#581c87 !important; font-size:7.5pt; font-weight:600; }
-    .cv-footer{ margin-top:10px; padding-top:5px; border-top:1px solid #cbd5e1 !important; text-align:center; font-size:7.4pt; color:#64748b !important; }
+    #boot, #portfolio, nav, footer{ display:none !important; }
+
+    #cv-print{
+        display:block !important;
+        width:210mm;
+        min-height:297mm;
+        background:#fff !important;
+        font-family:Inter, "Segoe UI", Arial, Helvetica, sans-serif;
+        color:#1e293b !important;
+        -webkit-print-color-adjust:exact !important;
+        print-color-adjust:exact !important;
+    }
+
+    .cv-layout{
+        display:grid;
+        grid-template-columns:68mm 1fr;
+        min-height:297mm;
+    }
+
+    .cv-sidebar{
+        background:#0f172a !important;
+        color:#e2e8f0 !important;
+        padding:11mm 8mm 10mm 9mm;
+        display:flex;
+        flex-direction:column;
+        gap:11px;
+    }
+
+    .cv-monogram{
+        width:40px; height:40px;
+        border-radius:10px;
+        background:linear-gradient(135deg, #7c3aed, #22d3ee) !important;
+        color:#fff !important;
+        font-weight:900;
+        font-size:14pt;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        letter-spacing:-1px;
+        margin-bottom:4px;
+    }
+
+    .cv-side-title{
+        font-size:7.6pt;
+        font-weight:800;
+        letter-spacing:1.6px;
+        text-transform:uppercase;
+        color:#38bdf8 !important;
+        border-bottom:1px solid rgba(56,189,248,.35);
+        padding-bottom:3px;
+        margin-bottom:5px;
+    }
+
+    .cv-contact-list{
+        display:flex;
+        flex-direction:column;
+        gap:4px;
+        font-size:7.5pt;
+        line-height:1.35;
+        color:#cbd5e1 !important;
+    }
+    .cv-contact-list strong{ display:block; font-size:7pt; text-transform:uppercase; letter-spacing:.5px; color:#94a3b8 !important; }
+
+    .cv-edu-item{
+        margin-bottom:6px;
+        font-size:7.5pt;
+        line-height:1.32;
+    }
+    .cv-edu-item strong{
+        display:block;
+        color:#f8fafc !important;
+        font-size:7.9pt;
+    }
+    .cv-edu-item span{
+        color:#a78bfa !important;
+        font-weight:600;
+        font-size:7.1pt;
+    }
+    .cv-edu-item p{
+        color:#cbd5e1 !important;
+        margin-top:2px;
+    }
+
+    .cv-tag-group{ margin-bottom:5px; }
+    .cv-tag-group-title{
+        font-size:7pt;
+        font-weight:700;
+        color:#94a3b8 !important;
+        margin-bottom:3px;
+    }
+    .cv-skills{
+        display:flex;
+        flex-wrap:wrap;
+        gap:3px;
+    }
+    .cv-skill{
+        padding:2px 5px;
+        border-radius:3px;
+        background:rgba(139,92,246,.22) !important;
+        border:1px solid rgba(167,139,250,.45) !important;
+        color:#ede9fe !important;
+        font-size:6.5pt;
+        font-weight:600;
+    }
+
+    .cv-main{
+        padding:10mm 11mm 8mm 10mm;
+        background:#fff !important;
+        display:flex;
+        flex-direction:column;
+        gap:8px;
+    }
+
+    .cv-hero{
+        border-bottom:2px solid #7c3aed !important;
+        padding-bottom:6px;
+    }
+    .cv-hero h1{
+        font-size:19pt;
+        font-weight:900;
+        color:#0f172a !important;
+        letter-spacing:-.5px;
+        line-height:1.05;
+        margin:0;
+    }
+    .cv-hero .cv-role{
+        font-size:9pt;
+        font-weight:700;
+        color:#6d28d9 !important;
+        margin-top:3px;
+    }
+    .cv-hero .cv-tagline{
+        font-size:7.6pt;
+        color:#475569 !important;
+        margin-top:2px;
+        line-height:1.35;
+    }
+
+    .cv-section-title{
+        font-size:8.4pt;
+        font-weight:800;
+        letter-spacing:1.2px;
+        text-transform:uppercase;
+        color:#0f172a !important;
+        display:flex;
+        align-items:center;
+        gap:6px;
+        margin-bottom:4px;
+        border-bottom:1px solid #cbd5e1;
+        padding-bottom:2px;
+    }
+    .cv-section-title::before{
+        content:"";
+        display:inline-block;
+        width:6px; height:6px;
+        border-radius:2px;
+        background:#7c3aed !important;
+    }
+
+    .cv-summary{
+        font-size:7.7pt;
+        line-height:1.38;
+        color:#334155 !important;
+    }
+
+    .cv-job{
+        margin-bottom:5.5px;
+        padding-left:7px;
+        border-left:2px solid #7c3aed !important;
+        break-inside:avoid;
+    }
+    .cv-job-head{
+        display:flex;
+        justify-content:space-between;
+        align-items:baseline;
+        gap:8px;
+    }
+    .cv-job-title{
+        font-size:8.2pt;
+        font-weight:800;
+        color:#0f172a !important;
+    }
+    .cv-job-date{
+        font-size:6.8pt;
+        font-weight:700;
+        color:#0284c7 !important;
+        white-space:nowrap;
+    }
+    .cv-job-company{
+        font-size:7.2pt;
+        font-weight:700;
+        color:#6d28d9 !important;
+        margin-bottom:1.5px;
+    }
+    .cv-job ul{
+        margin:1.5px 0 0 13px;
+        padding:0;
+    }
+    .cv-job li{
+        font-size:7.2pt;
+        line-height:1.3;
+        color:#334155 !important;
+        margin-bottom:1px;
+    }
+
+    .cv-projects-grid{
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:5px;
+    }
+    .cv-proj{
+        background:#f8fafc !important;
+        border:1px solid #e2e8f0 !important;
+        border-left:2.5px solid #06b6d4 !important;
+        border-radius:4px;
+        padding:4px 6px;
+        break-inside:avoid;
+    }
+    .cv-proj strong{
+        display:block;
+        font-size:7.3pt;
+        color:#0f172a !important;
+        margin-bottom:1px;
+    }
+    .cv-proj p{
+        font-size:6.7pt;
+        line-height:1.28;
+        color:#475569 !important;
+    }
+
+    .cv-footer{
+        margin-top:auto;
+        padding-top:4px;
+        border-top:1px solid #e2e8f0;
+        text-align:right;
+        font-size:6.7pt;
+        color:#94a3b8 !important;
+    }
 }
 </style>
 </head>
@@ -451,9 +679,9 @@ footer{ padding:34px 0; color:#686878; font-size:12px; border-top:1px solid rgba
 <!-- INTRO -->
 <div id="boot">
     <div class="boot-brand">
-        <div class="boot-eyebrow"><span class="boot-dot"></span>Remote Engineering · Portfolio</div>
+        <div class="boot-eyebrow"><span class="boot-dot"></span>Portafolio Profesional · TI</div>
         <h2>Mayra <span>Barbosa</span></h2>
-        <div class="boot-subtitle">Automatización · Desarrollo · Soporte TI &amp; Redes</div>
+        <div class="boot-subtitle">Hardware · Software · Redes · Automatización</div>
     </div>
 
     <div class="terminal-window">
@@ -462,9 +690,9 @@ footer{ padding:34px 0; color:#686878; font-size:12px; border-top:1px solid rgba
                 <span class="terminal-dot dot-red"></span>
                 <span class="terminal-dot dot-yellow"></span>
                 <span class="terminal-dot dot-green"></span>
-                <span class="terminal-title">mayra@remote-node — sesión verificada</span>
+                <span class="terminal-title">mayra@portafolio — sesión verificada</span>
             </div>
-            <button class="skip-btn" onclick="finishBoot()">Omitir intro →</button>
+            <button type="button" class="skip-btn" onclick="finishBoot()">Omitir intro →</button>
         </div>
         <div class="boot-progress"><span id="boot-bar"></span></div>
         <div id="terminal"></div>
@@ -487,13 +715,13 @@ footer{ padding:34px 0; color:#686878; font-size:12px; border-top:1px solid rgba
         <div class="logo">MAYRA<span>BARBOSA</span></div>
         <div class="nav-links">
             <a href="#perfil">Perfil</a>
-            <a href="#stack">Stack</a>
+            <a href="#stack">Conocimientos</a>
             <a href="#experiencia">Experiencia</a>
             <a href="#proyectos">Proyectos</a>
             <a href="#educacion">Formación</a>
             <a href="#contacto">Contacto</a>
         </div>
-        <button class="nav-button" onclick="restartBoot()">↻ REINICIAR</button>
+        <button type="button" class="nav-button" onclick="restartBoot()">↻ REINICIAR</button>
     </div>
 </nav>
 
@@ -502,33 +730,34 @@ footer{ padding:34px 0; color:#686878; font-size:12px; border-top:1px solid rgba
     <section class="hero">
         <div class="container hero-grid">
             <div>
-                <div class="status"><span class="status-dot"></span>REMOTE-FIRST · LATAM / GLOBAL · DISPONIBLE</div>
+                <div class="status"><span class="status-dot"></span>GUADALAJARA, JALISCO · EN SITIO, HÍBRIDO Y REMOTO</div>
                 <h1>Mayra<br><span class="gradient-text">Barbosa</span></h1>
-                <p class="hero-role">Lic. en Tecnología &amp; Tecnólogo Profesional en TI · Desarrollo, Automatización &amp; Soporte</p>
+                <p class="hero-role">Lic. en Tecnología &amp; Tecnólogo Profesional en Tecnologías de la Información (UDG)</p>
                 <p class="hero-description">
-                    Desarrollo automatizaciones en Python, aplicaciones web/PWA y móviles (React, Apps Script, AppSheet + OCR),
-                    además de soporte técnico integral: drivers, actualizaciones, diagnóstico, reparaciones a nivel componente y rollout de infraestructura en sucursales.
+                    Experiencia práctica en soporte técnico integral, hardware, software, redes, telecomunicaciones,
+                    rollout de equipos, drivers, actualizaciones y automatización de procesos. Trayectoria en Nacional Monte de Piedad (NMP),
+                    HP, Clip, UDG, Hemac y Red Jalisco.
                 </p>
                 <div class="hero-actions">
-                    <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
-                    <a href="#contacto" class="btn btn-secondary">Contactar</a>
-                    <button class="btn btn-secondary" onclick="window.print()">CV (PDF)</button>
+                    <a href="#experiencia" class="btn btn-primary">Ver experiencia</a>
+                    <a href="#contacto" class="btn btn-secondary">Contacto</a>
+                    <button type="button" class="btn btn-secondary" onclick="window.print()">CV (PDF)</button>
                 </div>
             </div>
 
             <aside class="hero-panel">
-                <div class="panel-top"><span>remote.config.json</span><span class="panel-status">● READY</span></div>
+                <div class="panel-top"><span>perfil.json</span><span class="panel-status">● ONLINE</span></div>
                 <div class="panel-code">
-                    <span class="purple">const</span> <span class="white">engineer</span> = {<br>
-                    &nbsp;&nbsp;mode: <span class="green">"100% Remote / Hybrid"</span>,<br>
-                    &nbsp;&nbsp;code: [<span class="cyan">"Python"</span>, <span class="cyan">"JS/React"</span>, <span class="cyan">"SQL"</span>],<br>
-                    &nbsp;&nbsp;ops: [<span class="green">"Apps Script"</span>, <span class="green">"VBA"</span>, <span class="green">"AppSheet"</span>],<br>
-                    &nbsp;&nbsp;it: [<span class="green">"Drivers"</span>, <span class="green">"Updates"</span>, <span class="green">"BIOS/HW"</span>],<br>
-                    &nbsp;&nbsp;tz: <span class="green">"America/Mexico_City"</span><br>
+                    <span class="purple">const</span> <span class="white">perfil</span> = {<br>
+                    &nbsp;&nbsp;nombre: <span class="green">"Mayra E. Barbosa Salas"</span>,<br>
+                    &nbsp;&nbsp;carreras: [<span class="cyan">"Lic. en Tecnología"</span>, <span class="cyan">"Tecnólogo TI (UDG)"</span>],<br>
+                    &nbsp;&nbsp;experiencia: [<span class="green">"NMP"</span>, <span class="green">"HP"</span>, <span class="green">"Clip"</span>, <span class="green">"UDG"</span>, <span class="green">"Hemac"</span>, <span class="green">"Red Jalisco"</span>],<br>
+                    &nbsp;&nbsp;modalidad: <span class="green">"Sitio / Híbrido / Remoto"</span>,<br>
+                    &nbsp;&nbsp;sede: <span class="green">"Guadalajara, Jalisco"</span><br>
                     };
                 </div>
                 <div class="panel-line"></div>
-                <div class="panel-footer"><span>ASYNC · DOCS</span><span>2026</span></div>
+                <div class="panel-footer"><span>HARDWARE · SOFTWARE · REDES</span><span>2026</span></div>
             </aside>
         </div>
     </section>
@@ -536,47 +765,49 @@ footer{ padding:34px 0; color:#686878; font-size:12px; border-top:1px solid rgba
     <!-- STATS -->
     <div class="container">
         <div class="stats">
-            <div class="stat"><div class="stat-number">2 Títulos</div><div class="stat-label">LIC. EN TECNOLOGÍA &amp;<br>TECNÓLOGO PROFESIONAL TI</div></div>
-            <div class="stat"><div class="stat-number">Remote</div><div class="stat-label">TRABAJO ASÍNCRONO,<br>GIT &amp; SOPORTE REMOTO</div></div>
-            <div class="stat"><div class="stat-number">Python+JS</div><div class="stat-label">AUTOMATIZACIÓN, APPS,<br>OCR Y REPORTES PDF</div></div>
-            <div class="stat"><div class="stat-number">L1–L3</div><div class="stat-label">DRIVERS, UPDATES, NMP,<br>REDES Y REPARACIONES</div></div>
+            <div class="stat"><div class="stat-number">2 Carreras</div><div class="stat-label">LIC. EN TECNOLOGÍA &amp;<br>TECNÓLOGO EN TI (UDG)</div></div>
+            <div class="stat"><div class="stat-number">6+</div><div class="stat-label">EXPERIENCIA EN NMP, HP,<br>CLIP, UDG, HEMAC Y RED JALISCO</div></div>
+            <div class="stat"><div class="stat-number">HW + SW</div><div class="stat-label">SOPORTE, DRIVERS, UPDATES,<br>BIOS Y REPARACIONES</div></div>
+            <div class="stat"><div class="stat-number">Código</div><div class="stat-label">PYTHON, JS, HTML/CSS,<br>VBA, APPS SCRIPT Y APPSHEET</div></div>
         </div>
     </div>
 
     <!-- PERFIL -->
     <section id="perfil">
         <div class="container">
-            <div class="section-label">Perfil Integral</div>
-            <h2 class="section-title">Ejecución autónoma, código útil y cero fricción.</h2>
+            <div class="section-label">Perfil Profesional</div>
+            <h2 class="section-title">Hardware, software, redes y automatización en un solo perfil.</h2>
             <p class="section-description">
-                Combino experiencia completa en soporte técnico, drivers, actualizaciones de sistema, reparaciones de hardware y despliegues en sucursales (NMP) con programación aplicada: scripts que eliminan captura manual, apps conectadas a bases de datos y despliegues en GitHub, Netlify o la nube.
+                Cuento con formación en la Universidad de Guadalajara (UDG) como Tecnólogo Profesional en Tecnologías de la Información y Licenciatura en Tecnología.
+                Mi experiencia abarca desde soporte técnico en sitio y rollout de equipos (NMP), reparación de hardware y móviles,
+                drivers y actualizaciones, hasta programación y automatización con Python, Excel VBA, Google Apps Script, HTML/CSS/JavaScript y AppSheet con OCR.
             </p>
             <div class="card-grid">
                 <div class="card">
-                    <h3>Desarrollo, Automatización &amp; Datos</h3>
-                    <p>Pipelines en Python (pandas, numpy, openpyxl, win32com, OpenCV, Pillow, rembg, python-docx/pptx), macros Excel VBA, Google Apps Script, PWAs en HTML/CSS/JS/React y AppSheet con OCR.</p>
+                    <h3>Hardware, Soporte TI &amp; Redes</h3>
+                    <p>Instalación, auditoría, cambio y actualización de equipos de cómputo, sistemas operativos y drivers; diagnóstico de redes y telecomunicaciones; reparación de PC, laptops, displays de celular, tarjetas madre y chips SPI BIOS EEPROM con CH341A.</p>
                 </div>
                 <div class="card">
-                    <h3>Soporte TI, Drivers &amp; Reparaciones</h3>
-                    <p>Instalación y actualización de sistemas operativos, drivers y parches; auditoría y rollout de equipos NMP; reparación de PC, laptops, móviles (displays), placas madre y chips SPI BIOS EEPROM con CH341A.</p>
+                    <h3>Software, Programación &amp; Automatización</h3>
+                    <p>Desarrollo de scripts en Python, macros Excel VBA, Google Apps Script, páginas y PWAs en HTML/CSS/JS/React, bases de datos y apps en AppSheet con OCR conectadas a Google Sheets y Drive.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- STACK COMPLETO -->
+    <!-- CONOCIMIENTOS -->
     <section id="stack">
         <div class="container">
-            <div class="section-label">Stack Técnico</div>
-            <h2 class="section-title">Todo lo que programo, configuro y reparo.</h2>
+            <div class="section-label">Conocimientos</div>
+            <h2 class="section-title">Todo lo que sé de software, hardware, redes y desarrollo.</h2>
             <div class="skills-grid">
                 <div class="skill-box">
-                    <h3>Lenguajes &amp; Desarrollo Web</h3>
+                    <h3>Programación &amp; Desarrollo Web</h3>
                     <div class="skill-wrapper">
                         <span class="skill">Python</span>
-                        <span class="skill">JavaScript (ES6+)</span>
                         <span class="skill">HTML5</span>
                         <span class="skill">CSS3</span>
+                        <span class="skill">JavaScript</span>
                         <span class="skill">React</span>
                         <span class="skill">Google Apps Script</span>
                         <span class="skill">Excel VBA Macros</span>
@@ -585,7 +816,7 @@ footer{ padding:34px 0; color:#686878; font-size:12px; border-top:1px solid rgba
                     </div>
                 </div>
                 <div class="skill-box">
-                    <h3>Datos, Automatización &amp; OCR</h3>
+                    <h3>Datos, Automatización &amp; Apps</h3>
                     <div class="skill-wrapper">
                         <span class="skill">pandas / numpy</span>
                         <span class="skill">openpyxl / win32com</span>
@@ -593,32 +824,34 @@ footer{ padding:34px 0; color:#686878; font-size:12px; border-top:1px solid rgba
                         <span class="skill">rembg</span>
                         <span class="skill">python-docx / pptx</span>
                         <span class="skill">AppSheet + OCR</span>
-                        <span class="skill">Google Sheets / Drive API</span>
-                    </div>
-                </div>
-                <div class="skill-box">
-                    <h3>Cloud, Repos &amp; Deploy</h3>
-                    <div class="skill-wrapper">
-                        <span class="skill">Git &amp; GitHub</span>
-                        <span class="skill">Netlify</span>
-                        <span class="skill">Render</span>
-                        <span class="skill">Supabase</span>
-                        <span class="skill">Firebase</span>
+                        <span class="skill">Google Sheets / Drive</span>
                         <span class="skill">Google Colab</span>
-                        <span class="skill">PWA Deploy</span>
                     </div>
                 </div>
                 <div class="skill-box">
-                    <h3>Sistemas, Drivers, Redes &amp; Hardware</h3>
+                    <h3>Sistemas Operativos, Cloud &amp; Herramientas</h3>
                     <div class="skill-wrapper">
                         <span class="skill">Windows 10 / 11 (DISM / Diskpart)</span>
                         <span class="skill">Linux (Ubuntu / Debian / Kali)</span>
                         <span class="skill">WSL2 &amp; Termux</span>
-                        <span class="skill">Drivers &amp; Actualizaciones</span>
-                        <span class="skill">Wireshark / Netsh / IPConfig</span>
+                        <span class="skill">Git &amp; GitHub</span>
+                        <span class="skill">Netlify / Render</span>
+                        <span class="skill">Supabase / Firebase</span>
                         <span class="skill">RustDesk / AnyDesk</span>
-                        <span class="skill">Reparación HW &amp; Displays</span>
+                        <span class="skill">Photoshop CS6 / Canva / CapCut</span>
+                    </div>
+                </div>
+                <div class="skill-box">
+                    <h3>Hardware, Drivers, Redes &amp; Reparaciones</h3>
+                    <div class="skill-wrapper">
+                        <span class="skill">Drivers &amp; Actualizaciones</span>
+                        <span class="skill">Soporte Técnico L1–L3</span>
+                        <span class="skill">Redes &amp; Telecomunicaciones</span>
+                        <span class="skill">Wireshark / Netsh / IPConfig</span>
+                        <span class="skill">Reparación PC &amp; Laptops</span>
+                        <span class="skill">Displays de Celular</span>
                         <span class="skill">SPI BIOS EEPROM (CH341A)</span>
+                        <span class="skill">Periféricos &amp; Rollout</span>
                     </div>
                 </div>
             </div>
@@ -628,20 +861,9 @@ footer{ padding:34px 0; color:#686878; font-size:12px; border-top:1px solid rgba
     <!-- EXPERIENCIA -->
     <section id="experiencia">
         <div class="container">
-            <div class="section-label">Experiencia</div>
-            <h2 class="section-title">Resultados en campo, soporte y código.</h2>
+            <div class="section-label">Experiencia Laboral</div>
+            <h2 class="section-title">Trayectoria en empresas, instituciones y proyectos propios.</h2>
             <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-date">2026 — ACTUAL</div>
-                    <div class="timeline-title">Desarrolladora de Automatización &amp; Consultora TI</div>
-                    <div class="timeline-company">MAYRAKERNEL · Remoto &amp; Clientes</div>
-                    <ul>
-                        <li>Automatización de cierres, vales, listados bancarios y reportes PDF con Python (openpyxl, win32com) y Excel VBA.</li>
-                        <li>Desarrollo de PWAs con reservas en tiempo real, carga de imágenes y backend en Google Apps Script + Sheets + Drive.</li>
-                        <li>Apps relacionales en AppSheet con extracción OCR de números de serie y bases de datos operativas.</li>
-                        <li>Soporte remoto (RustDesk/AnyDesk), instalación de drivers, actualizaciones de SO, redes y reparación de PC, laptops, móviles (displays), tarjetas madre y BIOS EEPROM.</li>
-                    </ul>
-                </div>
                 <div class="timeline-item">
                     <div class="timeline-date">2026</div>
                     <div class="timeline-title">Técnico de Soporte, Actualizaciones e Implementación TI (Rollout)</div>
@@ -649,7 +871,73 @@ footer{ padding:34px 0; color:#686878; font-size:12px; border-top:1px solid rgba
                     <ul>
                         <li>Instalación, auditoría, cambio, configuración y actualización de estaciones de trabajo, sistemas operativos y drivers en sucursales.</li>
                         <li>Despliegue y validación de monitores Dell P2225H, lectores biométricos de huella, escáneres QR, impresoras térmicas Toshiba BA410T y cámaras WB7022.</li>
-                        <li>Ejecución adelantada de rollout en sitio en 4 días frente a un cronograma original de 7 días.</li>
+                        <li>Cumplimiento adelantado de rollout en sitio en 4 días frente a un cronograma original de 7 días.</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2026 — ACTUAL</div>
+                    <div class="timeline-title">Fundadora, Soporte Técnico &amp; Automatización</div>
+                    <div class="timeline-company">MAYRAKERNEL · Servicios TI, Redes y Desarrollo</div>
+                    <ul>
+                        <li>Soporte de PC, laptops, móviles y redes; instalación de drivers, actualizaciones de SO y soporte remoto (RustDesk/AnyDesk).</li>
+                        <li>Reparación de displays de celular, placas madre y programación de chips SPI BIOS EEPROM con CH341A.</li>
+                        <li>Automatización de reportes, vales y PDFs con Python y VBA; desarrollo de PWAs con Google Apps Script, bots de WhatsApp y apps AppSheet + OCR.</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">EXPERIENCIA PREVIA</div>
+                    <div class="timeline-title">Soporte Técnico, Operaciones &amp; Telecomunicaciones</div>
+                    <div class="timeline-company">HP</div>
+                    <ul>
+                        <li>Soporte técnico en hardware y software, diagnóstico de equipos, control de drivers y atención a incidencias.</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">EXPERIENCIA PREVIA</div>
+                    <div class="timeline-title">Soporte &amp; Operación Tecnológica</div>
+                    <div class="timeline-company">Clip</div>
+                    <ul>
+                        <li>Atención técnica, configuración de dispositivos, verificación operativa y resolución de fallas en campo y/o soporte.</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">EXPERIENCIA PREVIA</div>
+                    <div class="timeline-title">Soporte Técnico e Infraestructura</div>
+                    <div class="timeline-company">Universidad de Guadalajara (UDG)</div>
+                    <ul>
+                        <li>Mantenimiento, configuración y soporte técnico a equipos de cómputo, software y conectividad institucional.</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">EXPERIENCIA PREVIA</div>
+                    <div class="timeline-title">Soporte TI &amp; Operación</div>
+                    <div class="timeline-company">Hemac</div>
+                    <ul>
+                        <li>Atención y seguimiento técnico de equipos, redes y herramientas de operación diaria.</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">EXPERIENCIA PREVIA</div>
+                    <div class="timeline-title">Redes, Conectividad &amp; Telecomunicaciones</div>
+                    <div class="timeline-company">Red Jalisco</div>
+                    <ul>
+                        <li>Soporte en infraestructura de red, validación de conectividad y atención operativa en sitio y/o seguimiento técnico.</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2025 — 2026</div>
+                    <div class="timeline-title">Mecánica &amp; Responsable Técnica de Flotilla</div>
+                    <div class="timeline-company">Flotilla de 25 a 30 Motocicletas · Guadalajara y Zapopan</div>
+                    <ul>
+                        <li>Mantenimiento preventivo y correctivo de unidades (válvulas, clutch, transmisión, estator, regulador, carburador y suspensión).</li>
+                        <li>Implementación de la app BASEMOTOS en AppSheet para registro de servicios, refacciones e historial por unidad.</li>
                     </ul>
                 </div>
             </div>
@@ -660,30 +948,30 @@ footer{ padding:34px 0; color:#686878; font-size:12px; border-top:1px solid rgba
     <section id="proyectos">
         <div class="container">
             <div class="section-label">Proyectos</div>
-            <h2 class="section-title">Sistemas construidos y desplegados.</h2>
+            <h2 class="section-title">Sistemas y herramientas construidas.</h2>
             <div class="projects">
                 <article class="project">
                     <div class="project-number">01 · AUTOMATIZACIÓN</div>
                     <h3>Pipeline Contable &amp; PDF (Python + VBA)</h3>
-                    <p>Procesamiento de libros de ahorro/préstamos, impresión automatizada de vouchers y compilación de depósitos en PDF.</p>
+                    <p>Procesamiento de libros de ahorro/préstamos, impresión automatizada de vouchers y compilación de listados bancarios en PDF.</p>
                     <div class="project-tags"><span class="project-tag">#Python</span><span class="project-tag">#openpyxl</span><span class="project-tag">#VBA</span></div>
                 </article>
                 <article class="project">
                     <div class="project-number">02 · NO-CODE + OCR</div>
-                    <h3>Inventario &amp; Flotilla (AppSheet)</h3>
-                    <p>Apps relacionales (BASEMOTOS y registro de equipos NMP) con formularios jerárquicos, Drive y extracción OCR de series.</p>
+                    <h3>Inventario OCR &amp; Flotilla (AppSheet)</h3>
+                    <p>Apps relacionales (BASEMOTOS y registro de equipos) con formularios jerárquicos, Google Drive y extracción OCR de números de serie.</p>
                     <div class="project-tags"><span class="project-tag">#AppSheet</span><span class="project-tag">#OCR</span><span class="project-tag">#Sheets</span></div>
                 </article>
                 <article class="project">
                     <div class="project-number">03 · WEB PWA</div>
                     <h3>Booking PWA + Google Apps Script</h3>
-                    <p>Aplicación web desplegada en Netlify con bloqueo de horarios, cotización por imagen y verificación de depósitos.</p>
-                    <div class="project-tags"><span class="project-tag">#PWA</span><span class="project-tag">#JS</span><span class="project-tag">#AppsScript</span></div>
+                    <p>Aplicación web progresiva en Netlify con bloqueo de horarios, cotización por imagen y verificación de depósitos.</p>
+                    <div class="project-tags"><span class="project-tag">#PWA</span><span class="project-tag">#JavaScript</span><span class="project-tag">#AppsScript</span></div>
                 </article>
                 <article class="project">
                     <div class="project-number">04 · VISIÓN &amp; BATCH</div>
                     <h3>Procesamiento Masivo de Imágenes</h3>
-                    <p>Flujo con rembg, OpenCV y Pillow para recorte, contorno y exportación escalada lista para producción.</p>
+                    <p>Flujo con rembg, OpenCV y Pillow para eliminación de fondos, contornos y exportación escalada a PDF.</p>
                     <div class="project-tags"><span class="project-tag">#OpenCV</span><span class="project-tag">#Pillow</span><span class="project-tag">#rembg</span></div>
                 </article>
             </div>
@@ -694,19 +982,19 @@ footer{ padding:34px 0; color:#686878; font-size:12px; border-top:1px solid rgba
     <section id="educacion">
         <div class="container">
             <div class="section-label">Formación Académica</div>
-            <h2 class="section-title">Doble base técnica y continua.</h2>
+            <h2 class="section-title">Mis dos carreras y actualización continua.</h2>
             <div class="education-grid">
                 <div class="education-card">
                     <h3>Licenciatura en Tecnología</h3>
-                    <p>Sistemas, arquitectura de soluciones, automatización de procesos, análisis de datos y desarrollo aplicado.</p>
+                    <p>Sistemas, desarrollo de software, análisis de procesos, automatización y arquitectura de soluciones digitales.</p>
                 </div>
                 <div class="education-card">
-                    <h3>Tecnólogo Profesional en Tecnologías de la Información</h3>
-                    <p>Infraestructura, redes, administración de equipos, diagnóstico técnico y continuidad operativa TI.</p>
+                    <h3>Tecnólogo Profesional en Tecnologías de la Información (UDG)</h3>
+                    <p>Universidad de Guadalajara. Infraestructura, redes, hardware, software, diagnóstico técnico y continuidad operativa TI.</p>
                 </div>
                 <div class="education-card">
-                    <h3>Actualización Continua</h3>
-                    <p>Fundamentos de IA, Ciberseguridad, Python aplicado, Git/GitHub y despliegues en la nube.</p>
+                    <h3>Cursos &amp; Capacitación Continua</h3>
+                    <p>AI Fundamentals y Foundations of Cybersecurity (Coursera), Python aplicado, HTML/CSS, Git/GitHub y despliegues en la nube.</p>
                 </div>
             </div>
         </div>
@@ -716,74 +1004,218 @@ footer{ padding:34px 0; color:#686878; font-size:12px; border-top:1px solid rgba
     <section id="contacto">
         <div class="container">
             <div class="contact">
-                <div class="section-label">Contacto Remoto</div>
-                <h2>¿Colaboramos en remoto?</h2>
-                <p>Disponible para roles remotos, automatización de procesos, desarrollo web/apps y soporte técnico especializado.</p>
+                <div class="section-label">Contacto</div>
+                <h2>¿Platicamos sobre tu vacante o proyecto?</h2>
+                <p>Disponible en Guadalajara y Zapopan, en modalidad en sitio, híbrida o remota, para roles de soporte técnico, infraestructura, redes, desarrollo y automatización.</p>
                 <div class="contact-meta">mayra.barbosa1988@gmail.com · +52 33 2639 2729</div>
                 <div class="contact-actions">
-                    <a href="https://wa.me/523326392729?text=Hola%20Mayra%2C%20vi%20tu%20portafolio%20remoto%20y%20me%20interesa%20contactarte."
+                    <a href="https://wa.me/523326392729?text=Hola%20Mayra%2C%20vi%20tu%20portafolio%20y%20me%20interesa%20contactarte."
                        target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">WhatsApp directo</a>
-                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mayra.barbosa1988@gmail.com&su=Oportunidad%20Remota%20%2F%20Portafolio"
+                    <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mayra.barbosa1988@gmail.com&amp;su=Contacto%20desde%20Portafolio"
                        target="_blank" rel="noopener noreferrer" class="btn btn-primary">Enviar correo (Gmail)</a>
-                    <button class="btn btn-secondary" onclick="copyEmail(this)">Copiar correo</button>
-                    <button class="btn btn-secondary" onclick="window.print()">Guardar CV en PDF</button>
+                    <a href="mailto:mayra.barbosa1988@gmail.com?subject=Contacto%20desde%20Portafolio" class="btn btn-secondary">App de correo</a>
+                    <button type="button" class="btn btn-secondary" onclick="copyEmail(this)">Copiar correo</button>
+                    <button type="button" class="btn btn-secondary" onclick="window.print()">Guardar CV en PDF</button>
                 </div>
             </div>
         </div>
     </section>
 </main>
 
-<footer>© 2026 Mayra Elizabeth Barbosa Salas · Remote Portfolio</footer>
+<footer>© 2026 Mayra Elizabeth Barbosa Salas · Guadalajara, Jalisco</footer>
 </div>
 
-<!-- CV IMPRIMIBLE A4 -->
+<!-- =======================================================
+     CV IMPRIMIBLE A4 — DISEÑO EJECUTIVO 2 COLUMNAS
+======================================================= -->
 <div id="cv-print">
-    <div class="cv-header">
-        <h1>Mayra Elizabeth Barbosa Salas</h1>
-        <div class="cv-role">Lic. en Tecnología &amp; Tecnólogo Profesional en TI · Remote Automation, Dev &amp; Support</div>
-        <div class="cv-contact">mayra.barbosa1988@gmail.com · +52 33 2639 2729 · Guadalajara, MX (Remote-First)</div>
+    <div class="cv-layout">
+        <aside class="cv-sidebar">
+            <div>
+                <div class="cv-monogram">MB</div>
+                <div class="cv-side-title">Contacto</div>
+                <div class="cv-contact-list">
+                    <div><strong>Correo</strong>mayra.barbosa1988@gmail.com</div>
+                    <div><strong>WhatsApp / Tel</strong>+52 33 2639 2729</div>
+                    <div><strong>Ubicación</strong>Guadalajara, Jalisco, MX</div>
+                    <div><strong>Modalidad</strong>En sitio · Híbrido · Remoto</div>
+                </div>
+            </div>
+
+            <div>
+                <div class="cv-side-title">Formación Académica</div>
+                <div class="cv-edu-item">
+                    <strong>Licenciatura en Tecnología</strong>
+                    <span>Software, Datos &amp; Automatización</span>
+                    <p>Sistemas, análisis de procesos, desarrollo y soluciones digitales.</p>
+                </div>
+                <div class="cv-edu-item">
+                    <strong>Tecnólogo Profesional en TI</strong>
+                    <span>Universidad de Guadalajara (UDG)</span>
+                    <p>Hardware, software, redes, diagnóstico técnico y soporte TI.</p>
+                </div>
+                <div class="cv-edu-item">
+                    <strong>Capacitación Continua</strong>
+                    <span>Coursera</span>
+                    <p>AI Fundamentals, Foundations of Cybersecurity, Python, Git/GitHub y Cloud.</p>
+                </div>
+            </div>
+
+            <div>
+                <div class="cv-side-title">Conocimientos</div>
+                <div class="cv-tag-group">
+                    <div class="cv-tag-group-title">Programación &amp; Web</div>
+                    <div class="cv-skills">
+                        <span class="cv-skill">Python</span>
+                        <span class="cv-skill">HTML5 / CSS3</span>
+                        <span class="cv-skill">JavaScript</span>
+                        <span class="cv-skill">React</span>
+                        <span class="cv-skill">SQL</span>
+                        <span class="cv-skill">Apps Script</span>
+                        <span class="cv-skill">Excel VBA</span>
+                    </div>
+                </div>
+                <div class="cv-tag-group">
+                    <div class="cv-tag-group-title">Datos &amp; Automatización</div>
+                    <div class="cv-skills">
+                        <span class="cv-skill">pandas / numpy</span>
+                        <span class="cv-skill">openpyxl / win32com</span>
+                        <span class="cv-skill">OpenCV / Pillow</span>
+                        <span class="cv-skill">rembg</span>
+                        <span class="cv-skill">AppSheet + OCR</span>
+                        <span class="cv-skill">python-docx / pptx</span>
+                    </div>
+                </div>
+                <div class="cv-tag-group">
+                    <div class="cv-tag-group-title">Cloud &amp; Herramientas</div>
+                    <div class="cv-skills">
+                        <span class="cv-skill">Git / GitHub</span>
+                        <span class="cv-skill">Netlify / Render</span>
+                        <span class="cv-skill">Supabase / Firebase</span>
+                        <span class="cv-skill">Google Colab</span>
+                        <span class="cv-skill">Photoshop / Canva</span>
+                    </div>
+                </div>
+                <div class="cv-tag-group">
+                    <div class="cv-tag-group-title">Hardware, Redes &amp; SO</div>
+                    <div class="cv-skills">
+                        <span class="cv-skill">Windows 10/11</span>
+                        <span class="cv-skill">Ubuntu / Debian / Kali</span>
+                        <span class="cv-skill">WSL2 / Termux</span>
+                        <span class="cv-skill">Drivers / Updates</span>
+                        <span class="cv-skill">Wireshark / Netsh</span>
+                        <span class="cv-skill">RustDesk / AnyDesk</span>
+                        <span class="cv-skill">BIOS EEPROM</span>
+                        <span class="cv-skill">Displays / HW</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="cv-main">
+            <header class="cv-hero">
+                <h1>Mayra Elizabeth Barbosa Salas</h1>
+                <div class="cv-role">Lic. en Tecnología &amp; Tecnólogo Profesional en TI (UDG)</div>
+                <div class="cv-tagline">Hardware · Software · Redes · Soporte Técnico L1–L3 · Rollout · Desarrollo &amp; Automatización</div>
+            </header>
+
+            <section style="padding:0;">
+                <div class="cv-section-title">Perfil Profesional</div>
+                <p class="cv-summary">
+                    Profesional de TI con doble formación (Universidad de Guadalajara y Licenciatura en Tecnología). Experiencia en soporte técnico integral, hardware, software, redes, telecomunicaciones, drivers, actualizaciones, reparaciones a nivel componente y automatización con Python, Excel VBA, Google Apps Script y AppSheet + OCR.
+                </p>
+            </section>
+
+            <section style="padding:0;">
+                <div class="cv-section-title">Experiencia Profesional</div>
+
+                <div class="cv-job">
+                    <div class="cv-job-head">
+                        <span class="cv-job-title">Técnico de Soporte, Actualizaciones e Implementación TI (Rollout)</span>
+                        <span class="cv-job-date">2026</span>
+                    </div>
+                    <div class="cv-job-company">Nacional Monte de Piedad (NMP) · Sucursales</div>
+                    <ul>
+                        <li>Instalación, auditoría, cambio, configuración y actualización de equipos, SO y drivers.</li>
+                        <li>Despliegue de monitores Dell P2225H, lectores biométricos, escáneres QR, Toshiba BA410T y cámaras WB7022 en 4 días (vs. 7 programados).</li>
+                    </ul>
+                </div>
+
+                <div class="cv-job">
+                    <div class="cv-job-head">
+                        <span class="cv-job-title">Fundadora, Soporte Técnico &amp; Automatización</span>
+                        <span class="cv-job-date">2026 – Actual</span>
+                    </div>
+                    <div class="cv-job-company">MAYRAKERNEL</div>
+                    <ul>
+                        <li>Soporte de PC, laptops, móviles y redes; drivers, actualizaciones, displays y chips SPI BIOS EEPROM (CH341A).</li>
+                        <li>Scripts en Python, macros VBA, PWAs con Google Apps Script, bots de WhatsApp y apps AppSheet + OCR.</li>
+                    </ul>
+                </div>
+
+                <div class="cv-job">
+                    <div class="cv-job-head">
+                        <span class="cv-job-title">Soporte Técnico &amp; Telecomunicaciones</span>
+                        <span class="cv-job-date">Previa</span>
+                    </div>
+                    <div class="cv-job-company">HP · Clip · UDG · Hemac · Red Jalisco</div>
+                    <ul>
+                        <li><strong>HP:</strong> Soporte en hardware y software, diagnóstico y drivers.</li>
+                        <li><strong>Clip:</strong> Soporte técnico y configuración operativa de dispositivos.</li>
+                        <li><strong>UDG:</strong> Soporte técnico, mantenimiento y conectividad institucional.</li>
+                        <li><strong>Hemac:</strong> Soporte TI y seguimiento de equipos y redes.</li>
+                        <li><strong>Red Jalisco:</strong> Redes, conectividad y telecomunicaciones.</li>
+                    </ul>
+                </div>
+
+                <div class="cv-job">
+                    <div class="cv-job-head">
+                        <span class="cv-job-title">Mecánica &amp; Responsable Técnica de Flotilla</span>
+                        <span class="cv-job-date">2025 – 2026</span>
+                    </div>
+                    <div class="cv-job-company">Flotilla (25–30 Motocicletas) · Guadalajara y Zapopan</div>
+                    <ul>
+                        <li>Mantenimiento preventivo/correctivo e implementación de la app BASEMOTOS en AppSheet.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section style="padding:0;">
+                <div class="cv-section-title">Proyectos Destacados</div>
+                <div class="cv-projects-grid">
+                    <div class="cv-proj">
+                        <strong>Pipeline Contable &amp; PDF (Python + VBA)</strong>
+                        <p>Procesamiento de libros de ahorro/préstamos, vouchers y listados bancarios en PDF.</p>
+                    </div>
+                    <div class="cv-proj">
+                        <strong>Inventario OCR &amp; BASEMOTOS (AppSheet)</strong>
+                        <p>Apps relacionales con Google Drive y extracción OCR de números de serie.</p>
+                    </div>
+                    <div class="cv-proj">
+                        <strong>Booking PWA + Google Apps Script</strong>
+                        <p>Web app en Netlify con bloqueo de citas, cotización por imagen y verificación.</p>
+                    </div>
+                    <div class="cv-proj">
+                        <strong>Batch de Imágenes (OpenCV + rembg)</strong>
+                        <p>Eliminación de fondos, contornos y exportación escalada a PDF.</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="cv-footer">
+                Mayra Elizabeth Barbosa Salas · Currículum Vitae · 2026
+            </div>
+        </main>
     </div>
-
-    <div class="cv-section-title">PERFIL</div>
-    <p>Especialista en automatización con Python, Google Apps Script, Excel VBA, desarrollo web/PWA, AppSheet + OCR, soporte remoto L1–L3, drivers, actualizaciones, reparaciones de hardware/BIOS y redes.</p>
-
-    <div class="cv-section-title">EXPERIENCIA</div>
-    <div class="cv-job">
-        <strong>Desarrolladora de Automatización &amp; Consultora TI</strong> — MAYRAKERNEL (2026 – Actual)
-        <ul>
-            <li>Pipelines Python (openpyxl, win32com, OpenCV, Pillow), VBA, PWAs con Apps Script, bots de WhatsApp y apps AppSheet + OCR.</li>
-            <li>Soporte remoto (RustDesk/AnyDesk), instalación de drivers, actualizaciones, reparación de PC, laptops, displays y BIOS EEPROM (CH341A).</li>
-        </ul>
-    </div>
-    <div class="cv-job">
-        <strong>Soporte, Actualizaciones e Implementación TI (Rollout)</strong> — Nacional Monte de Piedad (2026)
-        <ul>
-            <li>Cambio, auditoría, drivers y actualización de estaciones y periféricos (Dell P2225H, biométricos, QR, Toshiba BA410T, WB7022) en 4 días (vs. 7 programados).</li>
-        </ul>
-    </div>
-
-    <div class="cv-section-title">FORMACIÓN ACADÉMICA</div>
-    <div class="cv-job"><strong>Licenciatura en Tecnología</strong> — Sistemas, automatización y desarrollo.</div>
-    <div class="cv-job"><strong>Tecnólogo Profesional en Tecnologías de la Información</strong> — Infraestructura, redes y soporte TI.</div>
-
-    <div class="cv-section-title">STACK</div>
-    <div class="cv-skills">
-        <span class="cv-skill">Python</span><span class="cv-skill">JavaScript</span><span class="cv-skill">React</span>
-        <span class="cv-skill">Apps Script</span><span class="cv-skill">Excel VBA</span><span class="cv-skill">SQL</span>
-        <span class="cv-skill">AppSheet + OCR</span><span class="cv-skill">Git/GitHub</span><span class="cv-skill">Netlify/Supabase</span>
-        <span class="cv-skill">Linux/WSL</span><span class="cv-skill">Drivers/Updates</span><span class="cv-skill">HW/BIOS EEPROM</span>
-    </div>
-
-    <div class="cv-footer">CV generado desde el portafolio web · Mayra Elizabeth Barbosa Salas</div>
 </div>
 
 <script>
 const BOOT_STEPS = [
-    { prefix: "$", label: "Conectando workspace remoto",       badge: "SSH · OK",     type: "cmd",  speed: 42, pause: 780 },
-    { prefix: "▸", label: "Cargando doble formación TI",        badge: "LIC + TSU",    type: "item", speed: 36, pause: 620 },
-    { prefix: "▸", label: "Indexando Python, JS, SQL & VBA",    badge: "STACK OK",     type: "item", speed: 36, pause: 620 },
-    { prefix: "▸", label: "Verificando drivers, updates & NMP", badge: "L1–L3 OK",     type: "item", speed: 36, pause: 650 },
-    { prefix: "→", label: "Abriendo portafolio remoto",         badge: "LISTO",        type: "done", speed: 40, pause: 1050 }
+    { prefix: "$", label: "Iniciando portafolio profesional",     badge: "OK",          type: "cmd",  speed: 40, pause: 750 },
+    { prefix: "▸", label: "Cargando formación UDG y Lic.",       badge: "2 CARRERAS",  type: "item", speed: 35, pause: 600 },
+    { prefix: "▸", label: "HP · Clip · UDG · Hemac · Red Jalisco", badge: "EXPERIENCIA", type: "item", speed: 35, pause: 620 },
+    { prefix: "▸", label: "Verificando NMP, HW, SW & Código",    badge: "LISTO",       type: "item", speed: 35, pause: 620 },
+    { prefix: "→", label: "Abriendo interfaz principal",         badge: "ONLINE",      type: "done", speed: 38, pause: 950 }
 ];
 
 const termEl = document.getElementById("terminal");
@@ -836,7 +1268,7 @@ async function runBoot(){
 
     const cursor = document.createElement("span");
     cursor.className = "terminal-cursor";
-    await sleep(600);
+    await sleep(550);
 
     for (let i = 0; i < BOOT_STEPS.length; i++){
         if (token !== bootToken || finished) return;

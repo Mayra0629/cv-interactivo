@@ -420,137 +420,153 @@ footer{ padding:34px 0; color:#686878; font-size:12px; border-top:1px solid rgba
 }
 
 /* =========================================================
-   CV IMPRIMIBLE A4 — DISEÑO EJECUTIVO DE 2 COLUMNAS
+   CV IMPRIMIBLE A4 / CARTA — 1 SOLA HOJA SIN PÁGINA EN BLANCO
 ========================================================= */
 #cv-print{ display:none; }
 @media print{
-    @page{ size:A4; margin:0; }
+    @page{
+        size:letter portrait;
+        margin:0;
+    }
     html, body{
         background:#fff !important;
         color:#1e293b !important;
-        width:210mm;
-        margin:0;
-        padding:0;
+        width:100% !important;
+        height:auto !important;
+        min-height:0 !important;
+        margin:0 !important;
+        padding:0 !important;
+        overflow:hidden !important;
     }
-    #boot, #portfolio, nav, footer{ display:none !important; }
+    #boot, #portfolio, nav, footer{
+        display:none !important;
+    }
 
     #cv-print{
         display:block !important;
-        width:210mm;
-        min-height:297mm;
+        width:100% !important;
+        height:auto !important;
+        max-height:278mm !important;
+        overflow:hidden !important;
         background:#fff !important;
         font-family:Inter, "Segoe UI", Arial, Helvetica, sans-serif;
         color:#1e293b !important;
         -webkit-print-color-adjust:exact !important;
         print-color-adjust:exact !important;
+        page-break-before:avoid !important;
+        break-before:avoid !important;
+        page-break-after:avoid !important;
+        break-after:avoid !important;
     }
 
     .cv-layout{
         display:grid;
         grid-template-columns:68mm 1fr;
-        min-height:297mm;
+        height:278mm;
+        max-height:278mm;
+        overflow:hidden;
     }
 
     .cv-sidebar{
         background:#0f172a !important;
         color:#e2e8f0 !important;
-        padding:11mm 8mm 10mm 9mm;
+        padding:9mm 7.5mm 8mm 8.5mm;
         display:flex;
         flex-direction:column;
-        gap:11px;
+        gap:9px;
     }
 
     .cv-monogram{
-        width:40px; height:40px;
+        width:38px; height:38px;
         border-radius:10px;
         background:linear-gradient(135deg, #7c3aed, #22d3ee) !important;
         color:#fff !important;
         font-weight:900;
-        font-size:14pt;
+        font-size:13pt;
         display:flex;
         align-items:center;
         justify-content:center;
         letter-spacing:-1px;
-        margin-bottom:4px;
+        margin-bottom:3px;
     }
 
     .cv-side-title{
-        font-size:7.6pt;
+        font-size:7.4pt;
         font-weight:800;
-        letter-spacing:1.6px;
+        letter-spacing:1.5px;
         text-transform:uppercase;
         color:#38bdf8 !important;
         border-bottom:1px solid rgba(56,189,248,.35);
-        padding-bottom:3px;
-        margin-bottom:5px;
+        padding-bottom:2.5px;
+        margin-bottom:4px;
     }
 
     .cv-contact-list{
         display:flex;
         flex-direction:column;
-        gap:4px;
-        font-size:7.5pt;
-        line-height:1.35;
+        gap:3.5px;
+        font-size:7.2pt;
+        line-height:1.3;
         color:#cbd5e1 !important;
     }
-    .cv-contact-list strong{ display:block; font-size:7pt; text-transform:uppercase; letter-spacing:.5px; color:#94a3b8 !important; }
+    .cv-contact-list strong{ display:block; font-size:6.6pt; text-transform:uppercase; letter-spacing:.5px; color:#94a3b8 !important; }
 
     .cv-edu-item{
-        margin-bottom:6px;
-        font-size:7.5pt;
-        line-height:1.32;
+        margin-bottom:5px;
+        font-size:7.2pt;
+        line-height:1.28;
     }
     .cv-edu-item strong{
         display:block;
         color:#f8fafc !important;
-        font-size:7.9pt;
+        font-size:7.6pt;
     }
     .cv-edu-item span{
         color:#a78bfa !important;
         font-weight:600;
-        font-size:7.1pt;
+        font-size:6.9pt;
     }
     .cv-edu-item p{
         color:#cbd5e1 !important;
-        margin-top:2px;
+        margin-top:1.5px;
     }
 
-    .cv-tag-group{ margin-bottom:5px; }
+    .cv-tag-group{ margin-bottom:4px; }
     .cv-tag-group-title{
-        font-size:7pt;
+        font-size:6.8pt;
         font-weight:700;
         color:#94a3b8 !important;
-        margin-bottom:3px;
+        margin-bottom:2.5px;
     }
     .cv-skills{
         display:flex;
         flex-wrap:wrap;
-        gap:3px;
+        gap:2.5px;
     }
     .cv-skill{
-        padding:2px 5px;
+        padding:1.8px 4.5px;
         border-radius:3px;
         background:rgba(139,92,246,.22) !important;
         border:1px solid rgba(167,139,250,.45) !important;
         color:#ede9fe !important;
-        font-size:6.5pt;
+        font-size:6.4pt;
         font-weight:600;
     }
 
     .cv-main{
-        padding:10mm 11mm 8mm 10mm;
+        padding:9mm 10mm 7mm 9mm;
         background:#fff !important;
         display:flex;
         flex-direction:column;
-        gap:8px;
+        gap:7px;
     }
 
     .cv-hero{
         border-bottom:2px solid #7c3aed !important;
-        padding-bottom:6px;
+        padding-bottom:5px;
     }
     .cv-hero h1{
-        font-size:19pt;
+        font-size:18.5pt;
         font-weight:900;
         color:#0f172a !important;
         letter-spacing:-.5px;
@@ -558,48 +574,48 @@ footer{ padding:34px 0; color:#686878; font-size:12px; border-top:1px solid rgba
         margin:0;
     }
     .cv-hero .cv-role{
-        font-size:9pt;
+        font-size:8.8pt;
         font-weight:700;
         color:#6d28d9 !important;
-        margin-top:3px;
+        margin-top:2px;
     }
     .cv-hero .cv-tagline{
-        font-size:7.6pt;
+        font-size:7.4pt;
         color:#475569 !important;
         margin-top:2px;
-        line-height:1.35;
+        line-height:1.3;
     }
 
     .cv-section-title{
-        font-size:8.4pt;
+        font-size:8.2pt;
         font-weight:800;
-        letter-spacing:1.2px;
+        letter-spacing:1.1px;
         text-transform:uppercase;
         color:#0f172a !important;
         display:flex;
         align-items:center;
         gap:6px;
-        margin-bottom:4px;
+        margin-bottom:3.5px;
         border-bottom:1px solid #cbd5e1;
         padding-bottom:2px;
     }
     .cv-section-title::before{
         content:"";
         display:inline-block;
-        width:6px; height:6px;
+        width:5.5px; height:5.5px;
         border-radius:2px;
         background:#7c3aed !important;
     }
 
     .cv-summary{
-        font-size:7.7pt;
-        line-height:1.38;
+        font-size:7.5pt;
+        line-height:1.35;
         color:#334155 !important;
     }
 
     .cv-job{
-        margin-bottom:5.5px;
-        padding-left:7px;
+        margin-bottom:5px;
+        padding-left:6.5px;
         border-left:2px solid #7c3aed !important;
         break-inside:avoid;
     }
@@ -610,29 +626,29 @@ footer{ padding:34px 0; color:#686878; font-size:12px; border-top:1px solid rgba
         gap:8px;
     }
     .cv-job-title{
-        font-size:8.2pt;
+        font-size:8pt;
         font-weight:800;
         color:#0f172a !important;
     }
     .cv-job-date{
-        font-size:6.8pt;
+        font-size:6.7pt;
         font-weight:700;
         color:#0284c7 !important;
         white-space:nowrap;
     }
     .cv-job-company{
-        font-size:7.2pt;
+        font-size:7.1pt;
         font-weight:700;
         color:#6d28d9 !important;
-        margin-bottom:1.5px;
+        margin-bottom:1px;
     }
     .cv-job ul{
-        margin:1.5px 0 0 13px;
+        margin:1px 0 0 12px;
         padding:0;
     }
     .cv-job li{
-        font-size:7.2pt;
-        line-height:1.3;
+        font-size:7pt;
+        line-height:1.28;
         color:#334155 !important;
         margin-bottom:1px;
     }
@@ -640,34 +656,34 @@ footer{ padding:34px 0; color:#686878; font-size:12px; border-top:1px solid rgba
     .cv-projects-grid{
         display:grid;
         grid-template-columns:1fr 1fr;
-        gap:5px;
+        gap:4.5px;
     }
     .cv-proj{
         background:#f8fafc !important;
         border:1px solid #e2e8f0 !important;
         border-left:2.5px solid #06b6d4 !important;
         border-radius:4px;
-        padding:4px 6px;
+        padding:3.8px 5.5px;
         break-inside:avoid;
     }
     .cv-proj strong{
         display:block;
-        font-size:7.3pt;
+        font-size:7.2pt;
         color:#0f172a !important;
         margin-bottom:1px;
     }
     .cv-proj p{
-        font-size:6.7pt;
-        line-height:1.28;
+        font-size:6.5pt;
+        line-height:1.26;
         color:#475569 !important;
     }
 
     .cv-footer{
         margin-top:auto;
-        padding-top:4px;
+        padding-top:3px;
         border-top:1px solid #e2e8f0;
         text-align:right;
-        font-size:6.7pt;
+        font-size:6.5pt;
         color:#94a3b8 !important;
     }
 }
@@ -1008,12 +1024,11 @@ footer{ padding:34px 0; color:#686878; font-size:12px; border-top:1px solid rgba
                 <h2>¿Platicamos sobre tu vacante o proyecto?</h2>
                 <p>Disponible en Guadalajara y Zapopan, en modalidad en sitio, híbrida o remota, para roles de soporte técnico, infraestructura, redes, desarrollo y automatización.</p>
                 <div class="contact-meta">mayra.barbosa1988@gmail.com · +52 33 2639 2729</div>
-                div class="contact-actions">
+                <div class="contact-actions">
                     <a href="https://wa.me/523326392729?text=Hola%20Mayra%2C%20vi%20tu%20portafolio%20y%20me%20interesa%20contactarte."
                        target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">WhatsApp directo</a>
-                    <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mayra.barbosa1988@gmail.com&amp;su=Contacto%20desde%20Portafolio"
-                       target="_blank" rel="noopener noreferrer" class="btn btn-primary">Enviar correo (Gmail)</a>
-                    <a href="mailto:mayra.barbosa1988@gmail.com?subject=Contacto%20desde%20Portafolio" class="btn btn-secondary">App de correo</a>
+                    <a href="mailto:mayra.barbosa1988@gmail.com?subject=Contacto%20desde%20Portafolio"
+                       class="btn btn-primary">Enviar correo</a>
                     <button type="button" class="btn btn-secondary" onclick="copyEmail(this)">Copiar correo</button>
                     <button type="button" class="btn btn-secondary" onclick="window.print()">Guardar CV en PDF</button>
                 </div>
@@ -1026,34 +1041,7 @@ footer{ padding:34px 0; color:#686878; font-size:12px; border-top:1px solid rgba
 </div>
 
 <!-- =======================================================
-     CV IMPRIMIBLE A4 — DISEÑO EJECUTIVO 2 COLUMNAS
-======================================================= -->
-<div id="cv-print">
-    <div class="cv-layout">
-        <aside class="cv-sidebar">
-            <div>
-                <div class="cv-monogram">MB</div>
-                <div class="cv-side-title">Contacto</div>
-                <div class="cv-contact-list">
-                    <div><strong>Correo</strong>mayra.barbosa1988@gmail.com</div>
-                    <div><strong>WhatsApp / Tel</strong>+52 33 2639 2729</div>
-                    <div><strong>Ubicación</strong>Guadalajara, Jalisco, MX</div>
-                    <div><strong>Modalidad</strong>En sitio · Híbrido · Remoto</div>
-                </div>
-            </div>
-
-            <div>
-
-            </div>
-        </div>
-    </section>
-</main>
-
-<footer>© 2026 Mayra Elizabeth Barbosa Salas · Guadalajara, Jalisco</footer>
-</div>
-
-<!-- =======================================================
-     CV IMPRIMIBLE A4 — DISEÑO EJECUTIVO 2 COLUMNAS
+     CV IMPRIMIBLE A4 / CARTA — 1 SOLA PÁGINA
 ======================================================= -->
 <div id="cv-print">
     <div class="cv-layout">

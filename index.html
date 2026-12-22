@@ -3,58 +3,90 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Mayra Barbosa | Ingeniera en Sistemas Computacionales</title>
-
-<meta name="description"
-content="Mayra Elizabeth Barbosa Salas — Ingeniera en Sistemas Computacionales, especialista en soporte técnico, redes, telecomunicaciones, infraestructura y datos.">
-
+<title>Mayra Barbosa | Remote Software, Automation &amp; IT Engineer</title>
+<meta name="description" content="Mayra Elizabeth Barbosa Salas — Lic. en Tecnología y Tecnólogo Profesional en TI. Desarrollo remoto, automatización con Python, Apps Script, AppSheet, soporte L1-L3, drivers, actualizaciones, reparaciones y rollout NMP.">
 <meta name="author" content="Mayra Elizabeth Barbosa Salas">
 <meta name="robots" content="index, follow">
 
 <style>
 /* =========================================================
-   RESET & BASE
+   RESET & VARIABLES
 ========================================================= */
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+:root{
+    --bg: #05050a;
+    --surface: rgba(255,255,255,.035);
+    --surface-strong: rgba(12,12,20,.90);
+    --border: rgba(255,255,255,.09);
+    --text: #f4f4f6;
+    --muted: #9696a8;
+    --purple: #9b5cff;
+    --violet: #6d28d9;
+    --cyan: #22d3ee;
+    --emerald: #34d399;
 }
 
-html{
-    scroll-behavior:smooth;
-}
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
 
 body{
-    background:#05050a;
-    color:#f4f4f5;
-    font-family:Inter,Segoe UI,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Inter, "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
     overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
 }
 
-button, a{
-    font-family:inherit;
-}
-
-a{
-    color:inherit;
-    text-decoration:none;
-}
+button, a{ font-family:inherit; }
+a{ color:inherit; text-decoration:none; }
 
 /* =========================================================
-   BOOT TERMINAL
+   BOOT INTRO — FLUIDO (GPU ONLY)
 ========================================================= */
 #boot{
     position:fixed;
     inset:0;
     z-index:99999;
     display:flex;
+    flex-direction:column;
     align-items:center;
     justify-content:center;
-    background:#000;
-    padding:20px;
-    transition:opacity .4s ease, visibility .4s ease;
+    gap:24px;
+    padding:24px;
+    background:#040409;
+    overflow:hidden;
+    will-change:opacity, visibility;
+    transition:opacity 1.05s cubic-bezier(.22,1,.36,1), visibility 1.05s ease;
+}
+
+#boot::before{
+    content:"";
+    position:absolute;
+    inset:-15%;
+    background:
+        radial-gradient(ellipse 55% 45% at 22% 28%, rgba(109,40,217,.30), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 78% 72%, rgba(34,211,238,.20), transparent 70%),
+        radial-gradient(ellipse 40% 35% at 50% 50%, rgba(168,85,247,.10), transparent 75%);
+    will-change:transform;
+    animation:aurora 14s ease-in-out infinite alternate;
+    pointer-events:none;
+}
+
+#boot::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+        linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+    background-size:48px 48px;
+    mask-image:radial-gradient(circle at center, black 30%, transparent 78%);
+    -webkit-mask-image:radial-gradient(circle at center, black 30%, transparent 78%);
+    pointer-events:none;
+}
+
+@keyframes aurora{
+    0%{ transform:translate3d(-3%, -2%, 0) scale(1); }
+    100%{ transform:translate3d(3%, 2%, 0) scale(1.06); }
 }
 
 #boot.hidden{
@@ -63,2209 +95,810 @@ a{
     pointer-events:none !important;
 }
 
-.terminal-window{
-    width:min(920px,100%);
-    height:min(620px,88vh);
-    background:#020204;
-    border:1px solid #24242d;
-    border-radius:12px;
-    box-shadow:
-        0 0 80px rgba(125,55,255,.15),
-        inset 0 0 50px rgba(255,255,255,.015);
-    overflow:hidden;
-    display:flex;
-    flex-direction:column;
+.boot-brand{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    animation:brandReveal 1.05s cubic-bezier(.22,1,.36,1) both;
 }
 
-.terminal-top{
-    height:42px;
-    flex-shrink:0;
-    display:flex;
+@keyframes brandReveal{
+    from{ opacity:0; transform:translate3d(0, -14px, 0) scale(.97); }
+    to{ opacity:1; transform:translate3d(0, 0, 0) scale(1); }
+}
+
+.boot-eyebrow{
+    display:inline-flex;
     align-items:center;
-    justify-content:space-between;
-    padding:0 15px;
-    border-bottom:1px solid #1b1b22;
-    background:#09090d;
-}
-
-.terminal-top-left{
-    display:flex;
-    align-items:center;
-}
-
-.terminal-dot{
-    width:11px;
-    height:11px;
-    border-radius:50%;
-    margin-right:7px;
-}
-
-.dot-red{background:#ff5f56;}
-.dot-yellow{background:#ffbd2e;}
-.dot-green{background:#27c93f;}
-
-.terminal-title{
-    margin-left:8px;
-    color:#666673;
-    font-size:12px;
-    letter-spacing:1px;
-    font-family:monospace;
-}
-
-.skip-btn{
-    background:transparent;
-    border:1px solid #30303e;
-    color:#9b5cff;
-    padding:4px 9px;
-    border-radius:5px;
+    gap:8px;
+    padding:6px 15px;
+    border:1px solid rgba(34,211,238,.28);
+    background:rgba(34,211,238,.06);
+    border-radius:999px;
+    color:#8beaf5;
     font-size:11px;
-    font-family:monospace;
-    cursor:pointer;
-    transition:.2s;
-}
-
-.skip-btn:hover{
-    border-color:#9b5cff;
-    color:#fff;
-}
-
-/* =========================================================
-   TERMINAL — LETRA MÁS GRANDE
-========================================================= */
-#terminal{
-    flex:1;
-    padding:24px;
-    overflow-y:auto;
-    font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
-
-    /* ANTES: 13.5px */
-    font-size:16px;
-
-    /* ANTES: 1.8 */
-    line-height:1.85;
-
-    white-space:pre-wrap;
-    color:#a7a7b3;
-}
-
-.term-line{
-    min-height:1.7em;
-}
-
-.term-prompt{
-    color:#ffffff;
-    font-weight:600;
-}
-
-.term-info{
-    color:#8b8b9a;
-}
-
-.term-ok{
-    color:#5eead4;
-    text-shadow:0 0 10px rgba(94,234,212,.2);
-}
-
-.term-sys{
-    color:#c084fc;
-}
-
-.terminal-cursor{
-    display:inline-block;
-    color:#5eead4;
-    animation:cursor-blink .7s infinite;
-}
-
-@keyframes cursor-blink{
-    0%,100%{opacity:1;}
-    50%{opacity:0;}
-}
-
-/* =========================================================
-   PORTAFOLIO PRINCIPAL
-========================================================= */
-#portfolio{
-    opacity:0;
-    visibility:hidden;
-    transform:translateY(25px);
-    transition:opacity .5s ease, transform .5s ease, visibility .5s ease;
-}
-
-#portfolio.ready{
-    opacity:1 !important;
-    visibility:visible !important;
-    transform:translateY(0) !important;
-}
-
-#portfolio::before{
-    content:"";
-    position:fixed;
-    inset:0;
-    z-index:-3;
-    background:
-        radial-gradient(circle at 15% 10%,rgba(109,40,217,.20),transparent 28%),
-        radial-gradient(circle at 85% 20%,rgba(34,211,238,.12),transparent 25%),
-        radial-gradient(circle at 50% 100%,rgba(236,72,153,.08),transparent 30%);
-    pointer-events:none;
-}
-
-/* =========================================================
-   NAV
-========================================================= */
-nav{
-    position:sticky;
-    top:0;
-    z-index:1000;
-    backdrop-filter:blur(18px);
-    background:rgba(5,5,10,.75);
-    border-bottom:1px solid rgba(255,255,255,.07);
-}
-
-.nav-inner{
-    width:min(1180px,92%);
-    margin:auto;
-    min-height:68px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:20px;
-}
-
-.logo{
-    font-weight:800;
-    letter-spacing:-.5px;
-}
-
-.logo span{
-    color:#9b5cff;
-}
-
-.nav-links{
-    display:flex;
-    align-items:center;
-    gap:22px;
-    color:#a1a1aa;
-    font-size:13px;
-}
-
-.nav-links a:hover{
-    color:#fff;
-}
-
-.nav-button{
-    border:1px solid rgba(155,92,255,.5);
-    background:linear-gradient(
-        135deg,
-        rgba(109,40,217,.25),
-        rgba(34,211,238,.08)
-    );
-    color:#fff;
-    padding:8px 14px;
-    border-radius:8px;
-    cursor:pointer;
-    font-size:12px;
-    transition:.25s;
-}
-
-.nav-button:hover{
-    border-color:#9b5cff;
-    box-shadow:0 0 20px rgba(155,92,255,.25);
-}
-
-/* =========================================================
-   LAYOUT GLOBAL
-========================================================= */
-.container{
-    width:min(1180px,92%);
-    margin:auto;
-}
-
-section{
-    padding:85px 0;
-}
-
-.section-label{
-    color:#9b5cff;
-    font-size:12px;
-    font-weight:800;
-    letter-spacing:3px;
+    font-family:"SFMono-Regular", Consolas, monospace;
+    letter-spacing:1.8px;
     text-transform:uppercase;
     margin-bottom:14px;
 }
 
-.section-title{
-    font-size:clamp(30px,5vw,46px);
-    line-height:1.05;
-    letter-spacing:-1.8px;
-    margin-bottom:18px;
+.boot-dot{
+    width:6px; height:6px; border-radius:50%;
+    background:var(--cyan); box-shadow:0 0 10px var(--cyan);
+    animation:pulse 1.8s ease-in-out infinite;
 }
 
-.section-description{
-    max-width:720px;
-    color:#92929d;
-    line-height:1.8;
-    font-size:15.5px;
+@keyframes pulse{
+    0%,100%{ opacity:1; transform:scale(1); }
+    50%{ opacity:.4; transform:scale(.82); }
 }
 
-/* =========================================================
-   HERO
-========================================================= */
-.hero{
-    min-height:calc(100vh - 68px);
-    display:flex;
-    align-items:center;
-    padding:70px 0;
-}
-
-.hero-grid{
-    display:grid;
-    grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);
-    gap:60px;
-    align-items:center;
-}
-
-.status{
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    padding:8px 12px;
-    border:1px solid rgba(34,211,238,.22);
-    background:rgba(34,211,238,.04);
-    color:#8beaf5;
-    border-radius:100px;
-    font-size:11px;
-    letter-spacing:1.4px;
-    margin-bottom:24px;
-    font-family:monospace;
-}
-
-.status-dot{
-    width:7px;
-    height:7px;
-    border-radius:50%;
-    background:#22d3ee;
-    box-shadow:0 0 12px #22d3ee;
-}
-
-.hero h1{
-    font-size:clamp(48px,8vw,96px);
-    line-height:.95;
-    letter-spacing:-4px;
-    margin-bottom:24px;
+.boot-brand h2{
+    font-size:clamp(32px, 6vw, 52px);
     font-weight:900;
+    letter-spacing:-1.8px;
+    line-height:1.05;
 }
 
-.gradient-text{
-    background:linear-gradient(
-        100deg,
-        #ffffff 5%,
-        #b68cff 40%,
-        #22d3ee 80%
-    );
+.boot-brand h2 span{
+    background:linear-gradient(90deg, #ffffff 8%, #c084fc 52%, #22d3ee 100%);
     -webkit-background-clip:text;
     background-clip:text;
     color:transparent;
 }
 
-.hero-role{
-    font-size:clamp(19px,2.5vw,29px);
-    line-height:1.3;
-    color:#dddde5;
-    margin-bottom:20px;
+.boot-subtitle{
+    margin-top:8px;
+    color:#8c8ca0;
+    font-size:12px;
+    letter-spacing:1.4px;
+    text-transform:uppercase;
+    font-family:"SFMono-Regular", Consolas, monospace;
 }
 
-.hero-description{
-    max-width:700px;
-    color:#9797a4;
-    line-height:1.8;
-    font-size:15.5px;
-}
-
-.hero-actions{
-    display:flex;
-    flex-wrap:wrap;
-    gap:12px;
-    margin-top:32px;
-}
-
-.btn{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:8px;
-    min-height:46px;
-    padding:0 20px;
-    border-radius:9px;
+.terminal-window{
+    position:relative;
+    z-index:2;
+    width:min(760px, 100%);
+    min-height:350px;
+    max-height:58vh;
+    background:var(--surface-strong);
     border:1px solid rgba(255,255,255,.12);
-    background:#111118;
-    color:#fff;
-    cursor:pointer;
-    font-size:13.5px;
-    transition:
-        transform .2s,
-        border .2s,
-        box-shadow .2s;
-}
-
-.btn:hover{
-    transform:translateY(-2px);
-    border-color:rgba(155,92,255,.7);
-    box-shadow:0 10px 30px rgba(0,0,0,.3);
-}
-
-.btn-primary{
-    border-color:#8b5cf6;
-    background:linear-gradient(135deg,#6d28d9,#9b5cff);
-    box-shadow:0 0 25px rgba(139,92,246,.20);
-}
-
-.btn-secondary{
-    background:rgba(255,255,255,.03);
-}
-
-/* =========================================================
-   TERMINAL CARD HERO
-========================================================= */
-.hero-panel{
-    border:1px solid rgba(155,92,255,.22);
-    background:linear-gradient(
-        145deg,
-        rgba(255,255,255,.055),
-        rgba(255,255,255,.015)
-    );
-    border-radius:18px;
-    padding:25px;
-    box-shadow:0 30px 100px rgba(0,0,0,.35);
-}
-
-.panel-top{
-    display:flex;
-    justify-content:space-between;
-    margin-bottom:20px;
-    color:#777783;
-    font-family:monospace;
-    font-size:11px;
-}
-
-.panel-status{
-    color:#70e8bb;
-}
-
-.panel-code{
-    font-family:"SFMono-Regular",Consolas,monospace;
-    font-size:12px;
-    line-height:1.9;
-    color:#92929e;
-}
-
-.panel-code .purple{color:#b28aff;}
-.panel-code .cyan{color:#5de5f3;}
-.panel-code .green{color:#76e7ba;}
-.panel-code .white{color:#fff;}
-
-.panel-line{
-    height:1px;
-    background:rgba(255,255,255,.06);
-    margin:18px 0;
-}
-
-.panel-footer{
-    display:flex;
-    justify-content:space-between;
-    color:#666672;
-    font-size:11px;
-}
-
-/* =========================================================
-   STATS
-========================================================= */
-.stats{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:12px;
-    margin-top:60px;
-}
-
-.stat{
-    padding:22px;
-    border:1px solid rgba(255,255,255,.08);
-    background:rgba(255,255,255,.025);
-    border-radius:13px;
-}
-
-.stat-number{
-    font-size:32px;
-    font-weight:900;
-    color:#fff;
-}
-
-.stat-label{
-    margin-top:6px;
-    color:#777783;
-    font-size:11px;
-    letter-spacing:1px;
-    line-height:1.4;
-}
-
-/* =========================================================
-   CARDS & GRIDS
-========================================================= */
-.card-grid,
-.projects,
-.education-grid{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:18px;
-    margin-top:40px;
-}
-
-.card,
-.project,
-.education-card{
-    padding:28px;
-    border:1px solid rgba(255,255,255,.08);
     border-radius:16px;
-    background:linear-gradient(
-        145deg,
-        rgba(255,255,255,.04),
-        rgba(255,255,255,.01)
-    );
-    transition:
-        transform .25s,
-        border .25s;
-}
-
-.card:hover,
-.project:hover{
-    transform:translateY(-3px);
-    border-color:rgba(155,92,255,.35);
-}
-
-.card h3,
-.project h3,
-.education-card h3{
-    font-size:20px;
-    margin-bottom:10px;
-    color:#fff;
-}
-
-.card p,
-.project p,
-.education-card p{
-    color:#8d8d99;
-    line-height:1.7;
-    font-size:14px;
-}
-
-/* =========================================================
-   TIMELINE
-========================================================= */
-.timeline{
-    position:relative;
-    margin-top:50px;
-    padding-left:25px;
-}
-
-.timeline::before{
-    content:"";
-    position:absolute;
-    left:5px;
-    top:0;
-    bottom:0;
-    width:2px;
-    background:linear-gradient(
-        to bottom,
-        #9b5cff,
-        rgba(155,92,255,.05)
-    );
-}
-
-.timeline-item{
-    position:relative;
-    padding:0 0 45px 25px;
-}
-
-.timeline-item::before{
-    content:"";
-    position:absolute;
-    left:-25px;
-    top:5px;
-    width:10px;
-    height:10px;
-    border-radius:50%;
-    background:#9b5cff;
-    box-shadow:0 0 12px rgba(155,92,255,.8);
-}
-
-.timeline-date{
-    color:#22d3ee;
-    font-family:monospace;
-    font-size:12px;
-    margin-bottom:6px;
-}
-
-.timeline-title{
-    font-size:20px;
-    margin-bottom:4px;
-}
-
-.timeline-company{
-    color:#9b5cff;
-    margin-bottom:12px;
-    font-weight:700;
-    font-size:14px;
-}
-
-.timeline-item ul{
-    list-style:none;
-    display:grid;
-    gap:7px;
-}
-
-.timeline-item li{
-    color:#8e8e9a;
-    line-height:1.6;
-    font-size:14px;
-}
-
-.timeline-item li::before{
-    content:"→ ";
-    color:#22d3ee;
-}
-
-/* =========================================================
-   SKILLS
-========================================================= */
-.skill-wrapper{
+    box-shadow:0 40px 100px rgba(0,0,0,.72), 0 0 0 1px rgba(155,92,255,.12);
+    overflow:hidden;
     display:flex;
-    flex-wrap:wrap;
-    gap:9px;
-    margin-top:32px;
+    flex-direction:column;
+    will-change:transform, opacity;
+    transition:transform .9s cubic-bezier(.22,1,.36,1), opacity .75s ease;
+    animation:panelReveal .95s .2s cubic-bezier(.22,1,.36,1) both;
 }
 
-.skill{
-    padding:9px 13px;
-    border:1px solid rgba(255,255,255,.09);
-    border-radius:8px;
+@keyframes panelReveal{
+    from{ opacity:0; transform:translate3d(0, 18px, 0) scale(.98); }
+    to{ opacity:1; transform:translate3d(0, 0, 0) scale(1); }
+}
+
+#boot.hidden .terminal-window{ transform:translate3d(0, -16px, 0) scale(.96); opacity:0; }
+
+.terminal-top{
+    height:46px; flex-shrink:0;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 18px;
+    border-bottom:1px solid rgba(255,255,255,.07);
     background:rgba(255,255,255,.025);
-    color:#b4b4bf;
-    font-size:13px;
+}
+
+.terminal-top-left{ display:flex; align-items:center; }
+.terminal-dot{ width:10px; height:10px; border-radius:50%; margin-right:7px; }
+.dot-red{ background:#ff5f56; }
+.dot-yellow{ background:#ffbd2e; }
+.dot-green{ background:#27c93f; }
+
+.terminal-title{
+    margin-left:10px; color:#8e8ea2; font-size:11.5px; letter-spacing:.5px;
+    font-family:"SFMono-Regular", Consolas, monospace;
+}
+
+.skip-btn{
+    background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.15);
+    color:#d0d0de; padding:5px 12px; border-radius:7px; font-size:11px; cursor:pointer;
     transition:.2s;
 }
+.skip-btn:hover{ border-color:rgba(155,92,255,.75); color:#fff; background:rgba(155,92,255,.14); }
 
-.skill:hover{
-    color:#fff;
-    border-color:rgba(34,211,238,.35);
-    background:rgba(34,211,238,.04);
+.boot-progress{ height:3px; width:100%; background:rgba(255,255,255,.05); overflow:hidden; }
+.boot-progress > span{
+    display:block; height:100%; width:100%;
+    transform-origin:left center; transform:scaleX(0);
+    background:linear-gradient(90deg, #7c3aed, #a855f7, #22d3ee);
+    will-change:transform;
 }
 
-.project-tags{
-    display:flex;
-    flex-wrap:wrap;
-    gap:7px;
-    margin-top:18px;
+#terminal{
+    flex:1; padding:24px 28px; overflow-y:auto;
+    font-family:"SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    font-size:13.5px; line-height:2; color:#a8a8ba;
 }
 
-.project-tag{
-    color:#8f82bd;
-    font-size:11px;
-    letter-spacing:.8px;
-    font-family:monospace;
+.term-line{
+    display:flex; align-items:baseline; justify-content:space-between; gap:16px;
+    min-height:1.95em; opacity:0; transform:translate3d(0, 6px, 0);
+    animation:lineIn .42s cubic-bezier(.22,1,.36,1) forwards;
 }
 
-.project-number{
-    font-family:monospace;
-    color:#6f6f7a;
-    font-size:11px;
-    margin-bottom:30px;
-}
+@keyframes lineIn{ to{ opacity:1; transform:translate3d(0, 0, 0); } }
+.term-left{ display:inline-flex; align-items:baseline; flex-wrap:wrap; }
+.term-prefix{ color:#6b6b80; margin-right:9px; }
+.term-cmd{ color:#f4f4f6; font-weight:600; }
+.term-accent{ color:#c4b5fd; font-weight:600; }
 
-/* =========================================================
-   CERTIFICACIONES
-========================================================= */
-.cert-list{
-    margin-top:25px;
-    display:grid;
-    gap:10px;
+.term-badge{
+    font-size:11px; letter-spacing:.7px; color:var(--emerald); white-space:nowrap;
+    opacity:0; transform:translate3d(8px, 0, 0);
+    transition:opacity .4s ease, transform .4s cubic-bezier(.22,1,.36,1);
 }
+.term-badge.show{ opacity:1; transform:translate3d(0, 0, 0); }
 
-.cert{
-    padding:14px 16px;
-    border:1px solid rgba(255,255,255,.07);
-    background:rgba(255,255,255,.02);
-    border-radius:9px;
-    color:#aaaab5;
-    font-size:14px;
+.terminal-cursor{
+    display:inline-block; width:7px; height:14px; background:var(--purple);
+    vertical-align:-2px; margin-left:5px; animation:cursor-blink .95s step-end infinite;
 }
+@keyframes cursor-blink{ 0%,50%{opacity:1;} 51%,100%{opacity:0;} }
 
-.cert::before{
-    content:"✓ ";
-    color:#75e5b9;
-    margin-right:8px;
-}
-
-/* =========================================================
-   CONTACTO
-========================================================= */
-.contact{
-    border:1px solid rgba(155,92,255,.25);
-    border-radius:20px;
-    padding:50px;
-    background:linear-gradient(
-        135deg,
-        rgba(109,40,217,.12),
-        rgba(34,211,238,.035)
-    );
-}
-
-.contact h2{
-    font-size:clamp(30px,4vw,44px);
-    letter-spacing:-1.5px;
-    margin-bottom:15px;
-}
-
-.contact p{
-    color:#9696a2;
-    max-width:700px;
-    line-height:1.7;
-}
-
-.contact-actions{
-    display:flex;
-    flex-wrap:wrap;
-    gap:12px;
-    margin-top:25px;
-}
-
-footer{
-    padding:40px 0;
-    color:#60606c;
-    font-size:12px;
+.terminal-footer{
+    height:40px; flex-shrink:0; padding:0 20px;
+    display:flex; align-items:center; justify-content:space-between;
     border-top:1px solid rgba(255,255,255,.06);
-    text-align:center;
+    background:rgba(255,255,255,.018);
+    font-family:"SFMono-Regular", Consolas, monospace; font-size:11.5px; color:#7d7d90;
+}
+#boot-percent{ color:#eef0f7; font-weight:700; font-variant-numeric:tabular-nums; }
+
+/* =========================================================
+   PORTAFOLIO
+========================================================= */
+#portfolio{
+    opacity:0; visibility:hidden; transform:translate3d(0, 18px, 0) scale(.99);
+    will-change:opacity, transform;
+    transition:opacity 1.05s cubic-bezier(.22,1,.36,1), transform 1.05s cubic-bezier(.22,1,.36,1), visibility 1.05s ease;
+}
+#portfolio.ready{ opacity:1 !important; visibility:visible !important; transform:translate3d(0, 0, 0) scale(1) !important; }
+
+#portfolio::before{
+    content:""; position:fixed; inset:0; z-index:-3;
+    background:
+        radial-gradient(circle at 12% 10%, rgba(109,40,217,.20), transparent 30%),
+        radial-gradient(circle at 88% 18%, rgba(34,211,238,.12), transparent 28%),
+        radial-gradient(circle at 50% 100%, rgba(168,85,247,.09), transparent 35%);
+    pointer-events:none;
 }
 
+nav{
+    position:sticky; top:0; z-index:1000;
+    backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+    background:rgba(5,5,10,.78); border-bottom:1px solid rgba(255,255,255,.07);
+}
+.nav-inner{ width:min(1180px, 92%); margin:auto; min-height:68px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+.logo{ font-weight:900; letter-spacing:-.5px; font-size:15px; }
+.logo span{ color:var(--purple); }
+.nav-links{ display:flex; align-items:center; gap:20px; color:#a1a1b0; font-size:13px; }
+.nav-links a:hover{ color:#fff; }
+.nav-button{
+    border:1px solid rgba(155,92,255,.5);
+    background:linear-gradient(135deg, rgba(109,40,217,.25), rgba(34,211,238,.08));
+    color:#fff; padding:8px 14px; border-radius:8px; cursor:pointer; font-size:12px; transition:.25s;
+}
+.nav-button:hover{ border-color:var(--purple); box-shadow:0 0 22px rgba(155,92,255,.28); }
+
+.container{ width:min(1180px, 92%); margin:auto; }
+section{ padding:80px 0; }
+
+.section-label{ color:var(--purple); font-size:11.5px; font-weight:800; letter-spacing:3px; text-transform:uppercase; margin-bottom:12px; }
+.section-title{ font-size:clamp(28px, 4.6vw, 44px); line-height:1.06; letter-spacing:-1.5px; margin-bottom:14px; }
+.section-description{ max-width:740px; color:var(--muted); line-height:1.8; font-size:15.5px; }
+
+/* HERO */
+.hero{ min-height:calc(100vh - 68px); display:flex; align-items:center; padding:64px 0; }
+.hero-grid{ display:grid; grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr); gap:52px; align-items:center; }
+
+.status{
+    display:inline-flex; align-items:center; gap:8px; padding:8px 13px;
+    border:1px solid rgba(34,211,238,.25); background:rgba(34,211,238,.05);
+    color:#8beaf5; border-radius:100px; font-size:11px; letter-spacing:1.3px; margin-bottom:20px;
+    font-family:"SFMono-Regular", Consolas, monospace;
+}
+.status-dot{ width:7px; height:7px; border-radius:50%; background:var(--cyan); box-shadow:0 0 12px var(--cyan); }
+
+.hero h1{ font-size:clamp(46px, 7.5vw, 88px); line-height:.95; letter-spacing:-3.5px; margin-bottom:20px; font-weight:900; }
+.gradient-text{ background:linear-gradient(100deg, #ffffff 5%, #b68cff 45%, #22d3ee 85%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.hero-role{ font-size:clamp(17px, 2.2vw, 24px); line-height:1.35; color:#e4e4ee; margin-bottom:16px; }
+.hero-description{ max-width:680px; color:#9a9aab; line-height:1.8; font-size:15.5px; }
+.hero-actions{ display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+
+.btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    min-height:46px; padding:0 20px; border-radius:9px;
+    border:1px solid rgba(255,255,255,.12); background:#111119; color:#fff;
+    cursor:pointer; font-size:13.5px; font-weight:600;
+    transition:transform .2s, border .2s, box-shadow .2s, background .2s;
+}
+.btn:hover{ transform:translateY(-2px); border-color:rgba(155,92,255,.7); box-shadow:0 10px 30px rgba(0,0,0,.35); }
+.btn-primary{ border-color:#8b5cf6; background:linear-gradient(135deg, #6d28d9, #9b5cff); box-shadow:0 0 26px rgba(139,92,246,.22); }
+.btn-whatsapp{ border-color:rgba(52,211,153,.45); background:rgba(16,185,129,.12); color:#a7f3d0; }
+.btn-whatsapp:hover{ border-color:var(--emerald); background:rgba(16,185,129,.22); color:#fff; }
+.btn-secondary{ background:rgba(255,255,255,.04); }
+
+.hero-panel{
+    border:1px solid rgba(155,92,255,.25);
+    background:linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.015));
+    border-radius:18px; padding:26px; box-shadow:0 30px 90px rgba(0,0,0,.4);
+}
+.panel-top{ display:flex; justify-content:space-between; margin-bottom:16px; color:#7c7c8d; font-family:monospace; font-size:11px; }
+.panel-status{ color:#70e8bb; }
+.panel-code{ font-family:monospace; font-size:12.2px; line-height:1.9; color:#9a9aaa; }
+.panel-code .purple{ color:#b28aff; }
+.panel-code .cyan{ color:#5de5f3; }
+.panel-code .green{ color:#76e7ba; }
+.panel-code .white{ color:#fff; }
+.panel-line{ height:1px; background:rgba(255,255,255,.07); margin:16px 0; }
+.panel-footer{ display:flex; justify-content:space-between; color:#727283; font-size:11px; font-family:monospace; }
+
+/* STATS */
+.stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:48px; }
+.stat{ padding:22px; border:1px solid var(--border); background:var(--surface); border-radius:14px; }
+.stat-number{ font-size:28px; font-weight:900; color:#fff; }
+.stat-label{ margin-top:6px; color:#808090; font-size:11.5px; letter-spacing:.7px; line-height:1.4; }
+
+/* GRIDS */
+.card-grid, .projects{ display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-top:34px; }
+.education-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:34px; }
+
+.card, .project, .education-card{
+    padding:26px; border:1px solid var(--border); border-radius:16px;
+    background:linear-gradient(145deg, rgba(255,255,255,.04), rgba(255,255,255,.012));
+    transition:transform .25s, border .25s;
+}
+.card:hover, .project:hover, .education-card:hover{ transform:translateY(-3px); border-color:rgba(155,92,255,.4); }
+.card h3, .project h3, .education-card h3{ font-size:18.5px; margin-bottom:10px; color:#fff; }
+.card p, .project p, .education-card p{ color:#9090a0; line-height:1.7; font-size:14px; }
+
+/* SKILLS POR CATEGORÍA */
+.skills-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-top:34px; }
+.skill-box{ padding:24px; border:1px solid var(--border); border-radius:16px; background:var(--surface); }
+.skill-box h3{ font-size:15px; color:#e5e5f0; margin-bottom:14px; letter-spacing:.3px; }
+.skill-wrapper{ display:flex; flex-wrap:wrap; gap:8px; }
+.skill{
+    padding:7px 12px; border:1px solid rgba(255,255,255,.09); border-radius:8px;
+    background:rgba(255,255,255,.025); color:#c2c2d0; font-size:12.5px; transition:.2s;
+}
+.skill:hover{ color:#fff; border-color:rgba(34,211,238,.45); background:rgba(34,211,238,.06); }
+
+/* TIMELINE */
+.timeline{ position:relative; margin-top:42px; padding-left:26px; }
+.timeline::before{ content:""; position:absolute; left:5px; top:0; bottom:0; width:2px; background:linear-gradient(to bottom, var(--purple), rgba(155,92,255,.05)); }
+.timeline-item{ position:relative; padding:0 0 38px 24px; }
+.timeline-item::before{ content:""; position:absolute; left:-26px; top:5px; width:10px; height:10px; border-radius:50%; background:var(--purple); box-shadow:0 0 12px rgba(155,92,255,.8); }
+.timeline-date{ color:var(--cyan); font-family:monospace; font-size:12px; margin-bottom:5px; }
+.timeline-title{ font-size:19.5px; margin-bottom:4px; }
+.timeline-company{ color:var(--purple); margin-bottom:10px; font-weight:700; font-size:14px; }
+.timeline-item ul{ list-style:none; display:grid; gap:7px; }
+.timeline-item li{ color:#9292a2; line-height:1.6; font-size:14px; }
+.timeline-item li::before{ content:"→ "; color:var(--cyan); }
+
+.project-number{ font-family:monospace; color:#6f6f80; font-size:11px; margin-bottom:16px; }
+.project-tags{ display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+.project-tag{ color:#9a8cd0; font-size:11px; letter-spacing:.7px; font-family:monospace; }
+
+/* CONTACTO */
+.contact{
+    border:1px solid rgba(155,92,255,.28); border-radius:20px; padding:48px;
+    background:linear-gradient(135deg, rgba(109,40,217,.13), rgba(34,211,238,.04));
+}
+.contact h2{ font-size:clamp(28px, 4vw, 42px); letter-spacing:-1.4px; margin-bottom:12px; }
+.contact p{ color:#9c9cae; max-width:700px; line-height:1.75; }
+.contact-meta{ margin-top:14px; font-family:monospace; font-size:13px; color:#c8c8da; }
+.contact-actions{ display:flex; flex-wrap:wrap; gap:12px; margin-top:22px; }
+
+footer{ padding:34px 0; color:#686878; font-size:12px; border-top:1px solid rgba(255,255,255,.06); text-align:center; }
+
+/* RESPONSIVE */
+@media(max-width:960px){ .education-grid{ grid-template-columns:1fr; } }
 @media(max-width:850px){
-    .hero-grid{
-        grid-template-columns:1fr;
-    }
+    .hero-grid, .stats, .card-grid, .projects, .skills-grid{ grid-template-columns:1fr; }
+    .stats{ grid-template-columns:repeat(2,1fr); }
+    .nav-links{ display:none; }
+    #terminal{ padding:18px; font-size:12px; }
+    .contact{ padding:30px 22px; }
+}
 
-    .stats{
-        grid-template-columns:repeat(2,1fr);
-    }
-
-    .card-grid,
-    .projects,
-    .education-grid{
-        grid-template-columns:1fr;
-    }
-
-    .nav-links{
-        display:none;
+@media (prefers-reduced-motion: reduce){
+    #boot, #boot::before, #portfolio, .boot-brand, .terminal-window, .term-line, .terminal-cursor, .boot-dot{
+        animation:none !important; transition:none !important;
     }
 }
 
 /* =========================================================
-   CV PARA PDF
+   CV IMPRIMIBLE A4
 ========================================================= */
-#cv-print{
-    display:none;
-}
-
+#cv-print{ display:none; }
 @media print{
-
-    @page{
-        size:A4;
-        margin:10mm 13mm;
-    }
-
-    html,
-    body{
-        background:#fff !important;
-        color:#202020 !important;
-    }
-
-    #boot,
-    #portfolio,
-    nav,
-    footer{
-        display:none !important;
-    }
-
+    @page{ size:A4; margin:9mm 12mm; }
+    html, body{ background:#fff !important; color:#202020 !important; }
+    #boot, #portfolio, nav, footer{ display:none !important; }
     #cv-print{
-        display:block !important;
-        position:absolute;
-        left:0;
-        top:0;
-        width:100%;
-        color:#222 !important;
-        background:#fff !important;
-        font-family:Arial,Helvetica,sans-serif;
-        font-size:9.7pt;
-        line-height:1.4;
-        -webkit-print-color-adjust:exact !important;
-        print-color-adjust:exact !important;
+        display:block !important; width:100%; color:#222 !important; background:#fff !important;
+        font-family:Arial, Helvetica, sans-serif; font-size:9.1pt; line-height:1.36;
+        -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important;
     }
-
-    /* CABECERA */
-    .cv-header{
-        background:linear-gradient(
-            135deg,
-            #17112b 0%,
-            #351b63 55%,
-            #123b52 100%
-        ) !important;
-
-        color:#fff !important;
-        padding:18px 20px;
-        border-radius:10px;
-        margin-bottom:14px;
-
-        -webkit-print-color-adjust:exact !important;
-        print-color-adjust:exact !important;
-    }
-
-    .cv-header h1{
-        margin:0 0 3px;
-        font-size:21pt;
-        color:#fff !important;
-        letter-spacing:.2px;
-    }
-
-    .cv-header .cv-role{
-        font-size:10.5pt;
-        font-weight:700;
-        color:#67e8f9 !important;
-    }
-
-    .cv-header .cv-contact{
-        margin-top:7px;
-        font-size:8.4pt;
-        color:#e5e7eb !important;
-    }
-
-    /* SECCIONES */
-    .cv-section-title{
-        font-size:10.8pt;
-        font-weight:800;
-        color:#6d28d9 !important;
-        border-bottom:2px solid #22d3ee !important;
-        padding-bottom:3px;
-        margin:11px 0 6px;
-
-        -webkit-print-color-adjust:exact !important;
-        print-color-adjust:exact !important;
-    }
-
-    #cv-print p{
-        margin:0 0 5px;
-        color:#303030 !important;
-    }
-
-    /* EXPERIENCIA */
-    .cv-job{
-        margin-bottom:8px;
-        padding:6px 9px;
-        border-left:3px solid #8b5cf6 !important;
-        background:#faf8ff !important;
-
-        -webkit-print-color-adjust:exact !important;
-        print-color-adjust:exact !important;
-        break-inside:avoid;
-        page-break-inside:avoid;
-    }
-
-    .cv-job strong{
-        color:#3b176d !important;
-    }
-
-    .cv-job .cv-company{
-        color:#0891b2 !important;
-        font-weight:700;
-    }
-
-    .cv-job ul{
-        margin:3px 0 0 16px;
-        padding:0;
-    }
-
-    .cv-job li{
-        margin-bottom:1px;
-        color:#303030 !important;
-    }
-
-    /* DOS COLUMNAS */
-    .cv-columns{
-        display:grid;
-        grid-template-columns:1.35fr .65fr;
-        gap:16px;
-    }
-
-    /* HABILIDADES */
-    .cv-skills{
-        display:flex;
-        flex-wrap:wrap;
-        gap:4px;
-        margin-top:3px;
-    }
-
-    .cv-skill{
-        display:inline-block;
-        padding:3px 6px;
-        border-radius:4px;
-        background:#f1e8ff !important;
-        border:1px solid #c084fc !important;
-        color:#581c87 !important;
-        font-size:7.8pt;
-        font-weight:600;
-
-        -webkit-print-color-adjust:exact !important;
-        print-color-adjust:exact !important;
-    }
-
-    /* EDUCACIÓN */
-    .cv-education{
-        padding:6px 9px;
-        margin-bottom:6px;
-        background:#f4fbfd !important;
-        border-left:3px solid #06b6d4 !important;
-
-        -webkit-print-color-adjust:exact !important;
-        print-color-adjust:exact !important;
-        break-inside:avoid;
-        page-break-inside:avoid;
-    }
-
-    .cv-education strong{
-        color:#155e75 !important;
-    }
-
-    /* CERTIFICACIONES */
-    .cv-cert{
-        padding:5px 8px;
-        margin-bottom:5px;
-        background:#faf8ff !important;
-        border-left:3px solid #a855f7 !important;
-        color:#333 !important;
-
-        -webkit-print-color-adjust:exact !important;
-        print-color-adjust:exact !important;
-    }
-
-    /* FOOTER CV */
-    .cv-footer{
-        margin-top:10px;
-        padding-top:6px;
-        border-top:1px solid #cbd5e1 !important;
-        text-align:center;
-        font-size:7.5pt;
-        color:#64748b !important;
-    }
+    .cv-header{ background:linear-gradient(135deg,#17112b 0%,#351b63 55%,#123b52 100%) !important; color:#fff !important; padding:16px 18px; border-radius:9px; margin-bottom:11px; }
+    .cv-header h1{ margin:0 0 3px; font-size:19pt; color:#fff !important; }
+    .cv-header .cv-role{ font-size:10pt; font-weight:700; color:#67e8f9 !important; }
+    .cv-header .cv-contact{ margin-top:6px; font-size:8.2pt; color:#e5e7eb !important; }
+    .cv-section-title{ font-size:9.8pt; font-weight:800; color:#6d28d9 !important; border-bottom:2px solid #22d3ee !important; padding-bottom:2px; margin:9px 0 5px; }
+    .cv-job{ margin-bottom:6px; padding:5px 9px; border-left:3px solid #8b5cf6 !important; background:#faf8ff !important; break-inside:avoid; }
+    .cv-job ul{ margin:3px 0 0 15px; }
+    .cv-skills{ display:flex; flex-wrap:wrap; gap:4px; margin-top:3px; }
+    .cv-skill{ padding:2.5px 6px; border-radius:4px; background:#f1e8ff !important; border:1px solid #c084fc !important; color:#581c87 !important; font-size:7.5pt; font-weight:600; }
+    .cv-footer{ margin-top:10px; padding-top:5px; border-top:1px solid #cbd5e1 !important; text-align:center; font-size:7.4pt; color:#64748b !important; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- =======================================================
-     TERMINAL INICIAL
-======================================================= -->
+<!-- INTRO -->
 <div id="boot">
-    <div class="terminal-window">
+    <div class="boot-brand">
+        <div class="boot-eyebrow"><span class="boot-dot"></span>Remote Engineering · Portfolio</div>
+        <h2>Mayra <span>Barbosa</span></h2>
+        <div class="boot-subtitle">Automatización · Desarrollo · Soporte TI &amp; Redes</div>
+    </div>
 
+    <div class="terminal-window">
         <div class="terminal-top">
             <div class="terminal-top-left">
                 <span class="terminal-dot dot-red"></span>
                 <span class="terminal-dot dot-yellow"></span>
                 <span class="terminal-dot dot-green"></span>
-                <span class="terminal-title">
-                    MAYRA@PORTAFOLIO — terminal
-                </span>
+                <span class="terminal-title">mayra@remote-node — sesión verificada</span>
             </div>
-
-            <button class="skip-btn" onclick="finishBoot()">
-                [ Salir de animación ✕ ]
-            </button>
+            <button class="skip-btn" onclick="finishBoot()">Omitir intro →</button>
         </div>
-
+        <div class="boot-progress"><span id="boot-bar"></span></div>
         <div id="terminal"></div>
-
+        <div class="terminal-footer">
+            <span id="boot-status">Inicializando entorno...</span>
+            <span id="boot-percent">0%</span>
+        </div>
     </div>
 </div>
 
 <noscript>
-<style>
-#boot{
-    display:none !important;
-}
-
-#portfolio{
-    opacity:1 !important;
-    visibility:visible !important;
-    transform:none !important;
-}
-</style>
+<style>#boot{display:none!important;}#portfolio{opacity:1!important;visibility:visible!important;transform:none!important;}</style>
 </noscript>
 
+<!-- PORTAFOLIO -->
 <div id="portfolio">
 
 <nav>
-<div class="nav-inner">
-<div class="logo">MAYRA<span>BARBOSA</span></div>
-
-<div class="nav-links">
-<a href="#perfil">Perfil</a>
-<a href="#experiencia">Experiencia</a>
-<a href="#habilidades">Habilidades</a>
-<a href="#proyectos">Proyectos</a>
-<a href="#educacion">Formación</a>
-<a href="#contacto">Contacto</a>
-</div>
-
-<button class="nav-button" onclick="restartBoot()">↻ REINICIAR</button>
-</div>
+    <div class="nav-inner">
+        <div class="logo">MAYRA<span>BARBOSA</span></div>
+        <div class="nav-links">
+            <a href="#perfil">Perfil</a>
+            <a href="#stack">Stack</a>
+            <a href="#experiencia">Experiencia</a>
+            <a href="#proyectos">Proyectos</a>
+            <a href="#educacion">Formación</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+        <button class="nav-button" onclick="restartBoot()">↻ REINICIAR</button>
+    </div>
 </nav>
 
-<header class="hero">
-<div class="container">
-
-<div class="hero-grid">
-
-<div>
-
-<div class="status">
-<span class="status-dot"></span>
-SISTEMA ONLINE · GUADALAJARA, JALISCO
-</div>
-
-<h1>
-<span class="gradient-text">Mayra</span><br>
-Barbosa
-</h1>
-
-<div class="hero-role">
-Ingeniera en Sistemas Computacionales
-<br>
-<span style="color:#9b5cff;">
-Soporte Técnico · Redes · TI
-</span>
-</div>
-
-<p class="hero-description">
-Más de 10 años de experiencia en soporte técnico,
-infraestructura tecnológica, redes LAN/WAN,
-telecomunicaciones, análisis de datos y coordinación
-técnica de despliegues.
-</p>
-
-<div class="hero-actions">
-
-<a href="#experiencia" class="btn btn-primary">
-VER EXPERIENCIA →
-</a>
-
-<button class="btn btn-secondary" onclick="window.print()">
-IMPRIMIR / GUARDAR CV
-</button>
-
-</div>
-
-</div>
-
-
-<div class="hero-panel">
-
-<div class="panel-top">
-<span>MAYRA_KERNEL</span>
-<span class="panel-status">● ONLINE</span>
-</div>
-
-<div class="panel-code">
-
-<div>
-<span class="purple">const</span>
-Mayra = <span class="white">{</span>
-</div>
-
-<div>
-&nbsp;&nbsp;perfil:
-<span class="cyan">"Ingeniera en Sistemas"</span>,
-</div>
-
-<div>
-&nbsp;&nbsp;especialidad:
-<span class="cyan">"Soporte & Redes"</span>,
-</div>
-
-<div>
-&nbsp;&nbsp;experiencia:
-<span class="green">"10+ años"</span>,
-</div>
-
-<div>
-&nbsp;&nbsp;sitios:
-<span class="green">600+</span>,
-</div>
-
-<div>
-&nbsp;&nbsp;tecnologias:
-<span class="cyan">
-["MikroTik", "Grandstream", "UCM", "VoIP", "Power BI"]
-</span>
-</div>
-
-<div>
-<span class="white">};</span>
-</div>
-
-</div>
-
-<div class="panel-line"></div>
-
-<div class="panel-footer">
-<span>Guadalajara, MX</span>
-<span>TI / NETWORKS</span>
-</div>
-
-</div>
-
-</div>
-
-
-<div class="stats">
-
-<div class="stat">
-<div class="stat-number">10+</div>
-<div class="stat-label">AÑOS DE EXPERIENCIA</div>
-</div>
-
-<div class="stat">
-<div class="stat-number">600+</div>
-<div class="stat-label">SITIOS DESPLEGADOS</div>
-</div>
-
-<div class="stat">
-<div class="stat-number">20</div>
-<div class="stat-label">PERSONAS COORDINADAS</div>
-</div>
-
-<div class="stat">
-<div class="stat-number">TI</div>
-<div class="stat-label">SOPORTE · REDES · DATOS</div>
-</div>
-
-</div>
-
-</div>
-</header>
-
-
-<!-- =====================================================
-     PERFIL
-===================================================== -->
-
-<section id="perfil">
-
-<div class="container">
-
-<div class="section-label">
-01 · PERFIL
-</div>
-
-<h2 class="section-title">
-Tecnología con enfoque
-<span class="gradient-text">práctico.</span>
-</h2>
-
-<p class="section-description">
-Ingeniera en Sistemas Computacionales con más de 10 años
-de experiencia en soporte técnico preventivo y correctivo,
-administración de redes LAN/WAN, telefonía IP y monitoreo
-de infraestructura con herramientas de datos.
-</p>
-
-
-<div class="card-grid">
-
-<div class="card">
-
-<h3>Soporte Técnico</h3>
-
-<p>
-Diagnóstico y resolución de incidencias en hardware,
-sistemas operativos, periféricos y aplicaciones
-presencial y remotamente.
-</p>
-
-</div>
-
-
-<div class="card">
-
-<h3>Redes & Telecomunicaciones</h3>
-
-<p>
-Soporte de routers, switches, puntos de acceso,
-telefonía IP, PBX, Grandstream y MikroTik.
-</p>
-
-</div>
-
-
-<div class="card">
-
-<h3>Datos & Reportes</h3>
-
-<p>
-Organización y análisis de información operativa
-con Power BI y Excel para indicadores, métricas
-y reportes ejecutivos.
-</p>
-
-</div>
-
-
-<div class="card">
-
-<h3>Coordinación Operativa</h3>
-
-<p>
-Seguimiento de cuadrillas en campo, atención a
-incidencias, control de proveedores y documentación
-técnica de infraestructura.
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- =====================================================
-     EXPERIENCIA
-===================================================== -->
-
-<section id="experiencia">
-
-<div class="container">
-
-<div class="section-label">
-02 · EXPERIENCIA
-</div>
-
-<h2 class="section-title">
-Trayectoria
-<span class="gradient-text">profesional.</span>
-</h2>
-
-
-<div class="timeline">
-
-
-<div class="timeline-item">
-
-<div class="timeline-date">
-2024
-</div>
-
-<h3 class="timeline-title">
-Soporte Técnico y Telecomunicaciones
-</h3>
-
-<div class="timeline-company">
-Inttelec Networks
-</div>
-
-<ul>
-
-<li>
-Soporte remoto para soluciones corporativas
-de telecomunicaciones y conectividad.
-</li>
-
-<li>
-Diagnóstico y configuración de routers,
-puntos de acceso y gateways de telefonía IP.
-</li>
-
-<li>
-Soporte a conmutadores IP Grandstream,
-MikroTik, UCM y PBX.
-</li>
-
-</ul>
-
-</div>
-
-
-<div class="timeline-item">
-
-<div class="timeline-date">
-2021 — 2023
-</div>
-
-<h3 class="timeline-title">
-Analista de Operaciones
-</h3>
-
-<div class="timeline-company">
-HEMAC Teleinformática
-</div>
-
-<ul>
-
-<li>
-Coordinación logística y técnica de cuadrillas
-en proyectos de conectividad en más de 600 sitios.
-</li>
-
-<li>
-Seguimiento de información operativa mediante
-tableros dinámicos en Power BI y Excel.
-</li>
-
-<li>
-Elaboración de reportes de calidad y seguimiento
-puntual de incidencias de conectividad.
-</li>
-
-</ul>
-
-</div>
-
-
-<div class="timeline-item">
-
-<div class="timeline-date">
-2020 — 2021
-</div>
-
-<h3 class="timeline-title">
-Soporte Técnico
-</h3>
-
-<div class="timeline-company">
-HP
-</div>
-
-<ul>
-
-<li>
-Diagnóstico presencial y remoto de equipos
-de cómputo y periféricos.
-</li>
-
-<li>
-Validación y dictamen técnico de garantías
-de hardware y soporte fuera de garantía.
-</li>
-
-<li>
-Pruebas de memoria RAM, sustitución de
-almacenamiento, clonación y configuración de SO.
-</li>
-
-</ul>
-
-</div>
-
-
-<div class="timeline-item">
-
-<div class="timeline-date">
-2018 — 2020
-</div>
-
-<h3 class="timeline-title">
-Jefa de Soporte Técnico
-</h3>
-
-<div class="timeline-company">
-Universidad de Guadalajara
-</div>
-
-<ul>
-
-<li>
-Coordinación operativa del equipo de soporte
-y atención de infraestructura en campus.
-</li>
-
-<li>
-Soporte de redes de datos, equipos de cómputo,
-videovigilancia y servicios tecnológicos.
-</li>
-
-<li>
-Mantenimiento a conmutadores, telefonía IP
-y salas audiovisuales.
-</li>
-
-</ul>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- =====================================================
-     HABILIDADES
-===================================================== -->
-
-<section id="habilidades">
-
-<div class="container">
-
-<div class="section-label">
-03 · HABILIDADES
-</div>
-
-<h2 class="section-title">
-Stack técnico.
-</h2>
-
-<div class="skill-wrapper">
-
-<span class="skill">Soporte Técnico</span>
-<span class="skill">Help Desk</span>
-<span class="skill">Service Desk</span>
-<span class="skill">Troubleshooting</span>
-
-<span class="skill">Redes LAN / WAN</span>
-<span class="skill">TCP/IP</span>
-
-<span class="skill">MikroTik</span>
-<span class="skill">Grandstream</span>
-<span class="skill">UCM & PBX</span>
-
-<span class="skill">Telefonía IP</span>
-<span class="skill">VoIP</span>
-
-<span class="skill">Routers</span>
-<span class="skill">Switches</span>
-<span class="skill">Access Points</span>
-
-<span class="skill">Diagnóstico de Hardware</span>
-<span class="skill">Software</span>
-
-<span class="skill">Excel Avanzado</span>
-<span class="skill">Power BI</span>
-
-<span class="skill">Análisis de Datos</span>
-<span class="skill">Reportes</span>
-
-<span class="skill">Documentación Técnica</span>
-<span class="skill">Gestión de Cuadrillas</span>
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- =====================================================
-     PROYECTOS
-===================================================== -->
-
-<section id="proyectos">
-
-<div class="container">
-
-<div class="section-label">
-04 · PROYECTOS
-</div>
-
-<h2 class="section-title">
-Experiencia
-<span class="gradient-text">aplicada.</span>
-</h2>
-
-
-<div class="projects">
-
-
-<div class="project">
-
-<div class="project-number">
-PROJECT_01
-</div>
-
-<h3>
-Red Jalisco / Conectividad
-</h3>
-
-<p>
-Coordinación técnica y logística para despliegues
-de conectividad, supervisión de cuadrillas,
-validación de sitios y seguimiento de incidencias.
-</p>
-
-<div class="project-tags">
-
-<span class="project-tag">
-REDES
-</span>
-
-<span class="project-tag">
-OPERACIONES
-</span>
-
-<span class="project-tag">
-600+ SITIOS
-</span>
-
-</div>
-
-</div>
-
-
-<div class="project">
-
-<div class="project-number">
-PROJECT_02
-</div>
-
-<h3>
-Tableros Operativos con Power BI
-</h3>
-
-<p>
-Extracción y modelado de datos de operaciones
-para la creación de reportes dinámicos que
-facilitaron el control de incidencias.
-</p>
-
-<div class="project-tags">
-
-<span class="project-tag">
-POWER BI
-</span>
-
-<span class="project-tag">
-EXCEL
-</span>
-
-<span class="project-tag">
-MÉTRICAS
-</span>
-
-</div>
-
-</div>
-
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- =====================================================
-     FORMACIÓN
-===================================================== -->
-
-<section id="educacion">
-
-<div class="container">
-
-<div class="section-label">
-05 · FORMACIÓN
-</div>
-
-<h2 class="section-title">
-Formación académica
-<span class="gradient-text">& certificaciones.</span>
-</h2>
-
-
-<div class="education-grid">
-
-
-<div class="education-card">
-
-<div class="education-year">
-2022 — 2024
-</div>
-
-<h3>
-Licenciatura en Sistemas Computacionales
-</h3>
-
-<p>
-UDGVirtual · Egresada
-</p>
-
-</div>
-
-
-<div class="education-card">
-
-<div class="education-year">
-2014 — 2018
-</div>
-
-<h3>
-Tecnólogo Profesional en Sistemas Informáticos
-</h3>
-
-<p>
-Escuela Politécnica de Guadalajara
-</p>
-
-</div>
-
-
-</div>
-
-
-<div class="cert-list">
-
-<div class="cert">
-Certified Specialist Networking Solution & UCM — Grandstream
-</div>
-
-<div class="cert">
-CCNA Routing & Switching — Cisco
-(Módulos de Formación)
-</div>
-
-<div class="cert">
-UML — Análisis y Diseño Orientado a Objetos
-</div>
-
-<div class="cert">
-Sistemas de Bases de Datos
-</div>
-
-<div class="cert">
-Atención y Servicio al Cliente
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- =====================================================
-     CONTACTO
-===================================================== -->
-
-<section id="contacto">
-
-<div class="container">
-
-<div class="contact">
-
-<div class="section-label">
-06 · CONTACTO
-</div>
-
-<h2>
-¿Platicamos sobre
-<span class="gradient-text">tecnología?</span>
-</h2>
-
-<p>
-Disponible para oportunidades de soporte técnico
-corporativo, redes, infraestructura,
-telecomunicaciones u operaciones en Guadalajara
-y modalidad remota.
-</p>
-
-
-<div class="contact-actions">
-
-<a
-class="btn btn-primary"
-href="mailto:mayra.barbosa1988@gmail.com">
-✉ mayra.barbosa1988@gmail.com
-</a>
-
-<a
-class="btn btn-secondary"
-href="tel:+523326392729">
-☎ 33 2639 2729
-</a>
-
-<button
-class="btn btn-secondary"
-onclick="window.print()">
-VER / IMPRIMIR CV
-</button>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-
-<footer>
-
-<div class="container">
-
-MAYRA ELIZABETH BARBOSA SALAS
-· INGENIERA EN SISTEMAS COMPUTACIONALES
-· GUADALAJARA, MÉXICO
-
-</div>
-
-</footer>
-
-</div>
-
-
-<!-- =====================================================
-     CV PARA PDF / IMPRESIÓN
-===================================================== -->
-
+<main>
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <div class="status"><span class="status-dot"></span>REMOTE-FIRST · LATAM / GLOBAL · DISPONIBLE</div>
+                <h1>Mayra<br><span class="gradient-text">Barbosa</span></h1>
+                <p class="hero-role">Lic. en Tecnología &amp; Tecnólogo Profesional en TI · Desarrollo, Automatización &amp; Soporte</p>
+                <p class="hero-description">
+                    Desarrollo automatizaciones en Python, aplicaciones web/PWA y móviles (React, Apps Script, AppSheet + OCR),
+                    además de soporte técnico integral: drivers, actualizaciones, diagnóstico, reparaciones a nivel componente y rollout de infraestructura en sucursales.
+                </p>
+                <div class="hero-actions">
+                    <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
+                    <a href="#contacto" class="btn btn-secondary">Contactar</a>
+                    <button class="btn btn-secondary" onclick="window.print()">CV (PDF)</button>
+                </div>
+            </div>
+
+            <aside class="hero-panel">
+                <div class="panel-top"><span>remote.config.json</span><span class="panel-status">● READY</span></div>
+                <div class="panel-code">
+                    <span class="purple">const</span> <span class="white">engineer</span> = {<br>
+                    &nbsp;&nbsp;mode: <span class="green">"100% Remote / Hybrid"</span>,<br>
+                    &nbsp;&nbsp;code: [<span class="cyan">"Python"</span>, <span class="cyan">"JS/React"</span>, <span class="cyan">"SQL"</span>],<br>
+                    &nbsp;&nbsp;ops: [<span class="green">"Apps Script"</span>, <span class="green">"VBA"</span>, <span class="green">"AppSheet"</span>],<br>
+                    &nbsp;&nbsp;it: [<span class="green">"Drivers"</span>, <span class="green">"Updates"</span>, <span class="green">"BIOS/HW"</span>],<br>
+                    &nbsp;&nbsp;tz: <span class="green">"America/Mexico_City"</span><br>
+                    };
+                </div>
+                <div class="panel-line"></div>
+                <div class="panel-footer"><span>ASYNC · DOCS</span><span>2026</span></div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="container">
+        <div class="stats">
+            <div class="stat"><div class="stat-number">2 Títulos</div><div class="stat-label">LIC. EN TECNOLOGÍA &amp;<br>TECNÓLOGO PROFESIONAL TI</div></div>
+            <div class="stat"><div class="stat-number">Remote</div><div class="stat-label">TRABAJO ASÍNCRONO,<br>GIT &amp; SOPORTE REMOTO</div></div>
+            <div class="stat"><div class="stat-number">Python+JS</div><div class="stat-label">AUTOMATIZACIÓN, APPS,<br>OCR Y REPORTES PDF</div></div>
+            <div class="stat"><div class="stat-number">L1–L3</div><div class="stat-label">DRIVERS, UPDATES, NMP,<br>REDES Y REPARACIONES</div></div>
+        </div>
+    </div>
+
+    <!-- PERFIL -->
+    <section id="perfil">
+        <div class="container">
+            <div class="section-label">Perfil Integral</div>
+            <h2 class="section-title">Ejecución autónoma, código útil y cero fricción.</h2>
+            <p class="section-description">
+                Combino experiencia completa en soporte técnico, drivers, actualizaciones de sistema, reparaciones de hardware y despliegues en sucursales (NMP) con programación aplicada: scripts que eliminan captura manual, apps conectadas a bases de datos y despliegues en GitHub, Netlify o la nube.
+            </p>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Desarrollo, Automatización &amp; Datos</h3>
+                    <p>Pipelines en Python (pandas, numpy, openpyxl, win32com, OpenCV, Pillow, rembg, python-docx/pptx), macros Excel VBA, Google Apps Script, PWAs en HTML/CSS/JS/React y AppSheet con OCR.</p>
+                </div>
+                <div class="card">
+                    <h3>Soporte TI, Drivers &amp; Reparaciones</h3>
+                    <p>Instalación y actualización de sistemas operativos, drivers y parches; auditoría y rollout de equipos NMP; reparación de PC, laptops, móviles (displays), placas madre y chips SPI BIOS EEPROM con CH341A.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STACK COMPLETO -->
+    <section id="stack">
+        <div class="container">
+            <div class="section-label">Stack Técnico</div>
+            <h2 class="section-title">Todo lo que programo, configuro y reparo.</h2>
+            <div class="skills-grid">
+                <div class="skill-box">
+                    <h3>Lenguajes &amp; Desarrollo Web</h3>
+                    <div class="skill-wrapper">
+                        <span class="skill">Python</span>
+                        <span class="skill">JavaScript (ES6+)</span>
+                        <span class="skill">HTML5</span>
+                        <span class="skill">CSS3</span>
+                        <span class="skill">React</span>
+                        <span class="skill">Google Apps Script</span>
+                        <span class="skill">Excel VBA Macros</span>
+                        <span class="skill">SQL</span>
+                        <span class="skill">Bots de WhatsApp</span>
+                    </div>
+                </div>
+                <div class="skill-box">
+                    <h3>Datos, Automatización &amp; OCR</h3>
+                    <div class="skill-wrapper">
+                        <span class="skill">pandas / numpy</span>
+                        <span class="skill">openpyxl / win32com</span>
+                        <span class="skill">OpenCV / Pillow</span>
+                        <span class="skill">rembg</span>
+                        <span class="skill">python-docx / pptx</span>
+                        <span class="skill">AppSheet + OCR</span>
+                        <span class="skill">Google Sheets / Drive API</span>
+                    </div>
+                </div>
+                <div class="skill-box">
+                    <h3>Cloud, Repos &amp; Deploy</h3>
+                    <div class="skill-wrapper">
+                        <span class="skill">Git &amp; GitHub</span>
+                        <span class="skill">Netlify</span>
+                        <span class="skill">Render</span>
+                        <span class="skill">Supabase</span>
+                        <span class="skill">Firebase</span>
+                        <span class="skill">Google Colab</span>
+                        <span class="skill">PWA Deploy</span>
+                    </div>
+                </div>
+                <div class="skill-box">
+                    <h3>Sistemas, Drivers, Redes &amp; Hardware</h3>
+                    <div class="skill-wrapper">
+                        <span class="skill">Windows 10 / 11 (DISM / Diskpart)</span>
+                        <span class="skill">Linux (Ubuntu / Debian / Kali)</span>
+                        <span class="skill">WSL2 &amp; Termux</span>
+                        <span class="skill">Drivers &amp; Actualizaciones</span>
+                        <span class="skill">Wireshark / Netsh / IPConfig</span>
+                        <span class="skill">RustDesk / AnyDesk</span>
+                        <span class="skill">Reparación HW &amp; Displays</span>
+                        <span class="skill">SPI BIOS EEPROM (CH341A)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCIA -->
+    <section id="experiencia">
+        <div class="container">
+            <div class="section-label">Experiencia</div>
+            <h2 class="section-title">Resultados en campo, soporte y código.</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">2026 — ACTUAL</div>
+                    <div class="timeline-title">Desarrolladora de Automatización &amp; Consultora TI</div>
+                    <div class="timeline-company">MAYRAKERNEL · Remoto &amp; Clientes</div>
+                    <ul>
+                        <li>Automatización de cierres, vales, listados bancarios y reportes PDF con Python (openpyxl, win32com) y Excel VBA.</li>
+                        <li>Desarrollo de PWAs con reservas en tiempo real, carga de imágenes y backend en Google Apps Script + Sheets + Drive.</li>
+                        <li>Apps relacionales en AppSheet con extracción OCR de números de serie y bases de datos operativas.</li>
+                        <li>Soporte remoto (RustDesk/AnyDesk), instalación de drivers, actualizaciones de SO, redes y reparación de PC, laptops, móviles (displays), tarjetas madre y BIOS EEPROM.</li>
+                    </ul>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">2026</div>
+                    <div class="timeline-title">Técnico de Soporte, Actualizaciones e Implementación TI (Rollout)</div>
+                    <div class="timeline-company">Nacional Monte de Piedad (NMP) · Sucursales</div>
+                    <ul>
+                        <li>Instalación, auditoría, cambio, configuración y actualización de estaciones de trabajo, sistemas operativos y drivers en sucursales.</li>
+                        <li>Despliegue y validación de monitores Dell P2225H, lectores biométricos de huella, escáneres QR, impresoras térmicas Toshiba BA410T y cámaras WB7022.</li>
+                        <li>Ejecución adelantada de rollout en sitio en 4 días frente a un cronograma original de 7 días.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section id="proyectos">
+        <div class="container">
+            <div class="section-label">Proyectos</div>
+            <h2 class="section-title">Sistemas construidos y desplegados.</h2>
+            <div class="projects">
+                <article class="project">
+                    <div class="project-number">01 · AUTOMATIZACIÓN</div>
+                    <h3>Pipeline Contable &amp; PDF (Python + VBA)</h3>
+                    <p>Procesamiento de libros de ahorro/préstamos, impresión automatizada de vouchers y compilación de depósitos en PDF.</p>
+                    <div class="project-tags"><span class="project-tag">#Python</span><span class="project-tag">#openpyxl</span><span class="project-tag">#VBA</span></div>
+                </article>
+                <article class="project">
+                    <div class="project-number">02 · NO-CODE + OCR</div>
+                    <h3>Inventario &amp; Flotilla (AppSheet)</h3>
+                    <p>Apps relacionales (BASEMOTOS y registro de equipos NMP) con formularios jerárquicos, Drive y extracción OCR de series.</p>
+                    <div class="project-tags"><span class="project-tag">#AppSheet</span><span class="project-tag">#OCR</span><span class="project-tag">#Sheets</span></div>
+                </article>
+                <article class="project">
+                    <div class="project-number">03 · WEB PWA</div>
+                    <h3>Booking PWA + Google Apps Script</h3>
+                    <p>Aplicación web desplegada en Netlify con bloqueo de horarios, cotización por imagen y verificación de depósitos.</p>
+                    <div class="project-tags"><span class="project-tag">#PWA</span><span class="project-tag">#JS</span><span class="project-tag">#AppsScript</span></div>
+                </article>
+                <article class="project">
+                    <div class="project-number">04 · VISIÓN &amp; BATCH</div>
+                    <h3>Procesamiento Masivo de Imágenes</h3>
+                    <p>Flujo con rembg, OpenCV y Pillow para recorte, contorno y exportación escalada lista para producción.</p>
+                    <div class="project-tags"><span class="project-tag">#OpenCV</span><span class="project-tag">#Pillow</span><span class="project-tag">#rembg</span></div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMACIÓN -->
+    <section id="educacion">
+        <div class="container">
+            <div class="section-label">Formación Académica</div>
+            <h2 class="section-title">Doble base técnica y continua.</h2>
+            <div class="education-grid">
+                <div class="education-card">
+                    <h3>Licenciatura en Tecnología</h3>
+                    <p>Sistemas, arquitectura de soluciones, automatización de procesos, análisis de datos y desarrollo aplicado.</p>
+                </div>
+                <div class="education-card">
+                    <h3>Tecnólogo Profesional en Tecnologías de la Información</h3>
+                    <p>Infraestructura, redes, administración de equipos, diagnóstico técnico y continuidad operativa TI.</p>
+                </div>
+                <div class="education-card">
+                    <h3>Actualización Continua</h3>
+                    <p>Fundamentos de IA, Ciberseguridad, Python aplicado, Git/GitHub y despliegues en la nube.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+        <div class="container">
+            <div class="contact">
+                <div class="section-label">Contacto Remoto</div>
+                <h2>¿Colaboramos en remoto?</h2>
+                <p>Disponible para roles remotos, automatización de procesos, desarrollo web/apps y soporte técnico especializado.</p>
+                <div class="contact-meta">mayra.barbosa1988@gmail.com · +52 33 2639 2729</div>
+                <div class="contact-actions">
+                    <a href="https://wa.me/523326392729?text=Hola%20Mayra%2C%20vi%20tu%20portafolio%20remoto%20y%20me%20interesa%20contactarte."
+                       target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">WhatsApp directo</a>
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mayra.barbosa1988@gmail.com&su=Oportunidad%20Remota%20%2F%20Portafolio"
+                       target="_blank" rel="noopener noreferrer" class="btn btn-primary">Enviar correo (Gmail)</a>
+                    <button class="btn btn-secondary" onclick="copyEmail(this)">Copiar correo</button>
+                    <button class="btn btn-secondary" onclick="window.print()">Guardar CV en PDF</button>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>© 2026 Mayra Elizabeth Barbosa Salas · Remote Portfolio</footer>
+</div>
+
+<!-- CV IMPRIMIBLE A4 -->
 <div id="cv-print">
+    <div class="cv-header">
+        <h1>Mayra Elizabeth Barbosa Salas</h1>
+        <div class="cv-role">Lic. en Tecnología &amp; Tecnólogo Profesional en TI · Remote Automation, Dev &amp; Support</div>
+        <div class="cv-contact">mayra.barbosa1988@gmail.com · +52 33 2639 2729 · Guadalajara, MX (Remote-First)</div>
+    </div>
 
-<div class="cv-header">
+    <div class="cv-section-title">PERFIL</div>
+    <p>Especialista en automatización con Python, Google Apps Script, Excel VBA, desarrollo web/PWA, AppSheet + OCR, soporte remoto L1–L3, drivers, actualizaciones, reparaciones de hardware/BIOS y redes.</p>
 
-<h1>
-MAYRA ELIZABETH BARBOSA SALAS
-</h1>
+    <div class="cv-section-title">EXPERIENCIA</div>
+    <div class="cv-job">
+        <strong>Desarrolladora de Automatización &amp; Consultora TI</strong> — MAYRAKERNEL (2026 – Actual)
+        <ul>
+            <li>Pipelines Python (openpyxl, win32com, OpenCV, Pillow), VBA, PWAs con Apps Script, bots de WhatsApp y apps AppSheet + OCR.</li>
+            <li>Soporte remoto (RustDesk/AnyDesk), instalación de drivers, actualizaciones, reparación de PC, laptops, displays y BIOS EEPROM (CH341A).</li>
+        </ul>
+    </div>
+    <div class="cv-job">
+        <strong>Soporte, Actualizaciones e Implementación TI (Rollout)</strong> — Nacional Monte de Piedad (2026)
+        <ul>
+            <li>Cambio, auditoría, drivers y actualización de estaciones y periféricos (Dell P2225H, biométricos, QR, Toshiba BA410T, WB7022) en 4 días (vs. 7 programados).</li>
+        </ul>
+    </div>
 
-<div class="cv-role">
-Ingeniera en Sistemas Computacionales |
-Soporte Técnico | Redes | TI
+    <div class="cv-section-title">FORMACIÓN ACADÉMICA</div>
+    <div class="cv-job"><strong>Licenciatura en Tecnología</strong> — Sistemas, automatización y desarrollo.</div>
+    <div class="cv-job"><strong>Tecnólogo Profesional en Tecnologías de la Información</strong> — Infraestructura, redes y soporte TI.</div>
+
+    <div class="cv-section-title">STACK</div>
+    <div class="cv-skills">
+        <span class="cv-skill">Python</span><span class="cv-skill">JavaScript</span><span class="cv-skill">React</span>
+        <span class="cv-skill">Apps Script</span><span class="cv-skill">Excel VBA</span><span class="cv-skill">SQL</span>
+        <span class="cv-skill">AppSheet + OCR</span><span class="cv-skill">Git/GitHub</span><span class="cv-skill">Netlify/Supabase</span>
+        <span class="cv-skill">Linux/WSL</span><span class="cv-skill">Drivers/Updates</span><span class="cv-skill">HW/BIOS EEPROM</span>
+    </div>
+
+    <div class="cv-footer">CV generado desde el portafolio web · Mayra Elizabeth Barbosa Salas</div>
 </div>
-
-<div class="cv-contact">
-Guadalajara, Jalisco |
-Tel: 33 2639 2729 |
-mayra.barbosa1988@gmail.com
-</div>
-
-</div>
-
-
-<div class="cv-columns">
-
-<div>
-
-
-<div class="cv-section-title">
-PERFIL PROFESIONAL
-</div>
-
-<p>
-Ingeniera en Sistemas Computacionales con más de
-10 años de experiencia en soporte técnico integral,
-administración de redes LAN/WAN, diagnóstico de
-hardware y software, telefonía IP, Grandstream,
-MikroTik, UCM, PBX y análisis operativo mediante
-Power BI y Excel.
-</p>
-
-
-<div class="cv-section-title">
-EXPERIENCIA PROFESIONAL
-</div>
-
-
-<div class="cv-job">
-
-<strong>
-Inttelec Networks
-</strong>
-
-<span class="cv-company">
-— Soporte Técnico y Telecomunicaciones
-</span>
-
-(2024)
-
-<ul>
-
-<li>
-Soporte remoto para soluciones corporativas
-de telecomunicaciones y conectividad.
-</li>
-
-<li>
-Diagnóstico de routers, puntos de acceso,
-gateways, UCM y PBX.
-</li>
-
-<li>
-Soporte a plataformas Grandstream y MikroTik.
-</li>
-
-</ul>
-
-</div>
-
-
-<div class="cv-job">
-
-<strong>
-HEMAC Teleinformática
-</strong>
-
-<span class="cv-company">
-— Analista de Operaciones
-</span>
-
-(2021–2023)
-
-<ul>
-
-<li>
-Coordinación logística y técnica de despliegues
-en más de 600 sitios.
-</li>
-
-<li>
-Seguimiento de operaciones mediante
-Power BI y Excel.
-</li>
-
-<li>
-Reportes de calidad y seguimiento de
-incidencias de conectividad.
-</li>
-
-</ul>
-
-</div>
-
-
-<div class="cv-job">
-
-<strong>
-HP
-</strong>
-
-<span class="cv-company">
-— Soporte Técnico Especializado
-</span>
-
-(2020–2021)
-
-<ul>
-
-<li>
-Diagnóstico presencial y remoto de equipos
-de cómputo y periféricos.
-</li>
-
-<li>
-Validación y dictamen técnico de garantías
-de hardware.
-</li>
-
-<li>
-RAM, almacenamiento, clonación y configuración
-de sistemas operativos.
-</li>
-
-</ul>
-
-</div>
-
-
-<div class="cv-job">
-
-<strong>
-Universidad de Guadalajara
-</strong>
-
-<span class="cv-company">
-— Jefa de Soporte Técnico
-</span>
-
-(2018–2020)
-
-<ul>
-
-<li>
-Coordinación operativa del equipo de soporte.
-</li>
-
-<li>
-Soporte de redes, equipos de cómputo,
-videovigilancia y servicios tecnológicos.
-</li>
-
-<li>
-Mantenimiento de telefonía IP, conmutadores
-y salas audiovisuales.
-</li>
-
-</ul>
-
-</div>
-
-
-<div class="cv-section-title">
-COMPETENCIAS TÉCNICAS
-</div>
-
-<div class="cv-skills">
-
-<span class="cv-skill">Soporte Técnico</span>
-<span class="cv-skill">Help Desk</span>
-<span class="cv-skill">Service Desk</span>
-<span class="cv-skill">Troubleshooting</span>
-
-<span class="cv-skill">LAN / WAN</span>
-<span class="cv-skill">TCP/IP</span>
-
-<span class="cv-skill">MikroTik</span>
-<span class="cv-skill">Grandstream</span>
-<span class="cv-skill">UCM</span>
-<span class="cv-skill">PBX</span>
-
-<span class="cv-skill">VoIP</span>
-<span class="cv-skill">Telefonía IP</span>
-
-<span class="cv-skill">Routers</span>
-<span class="cv-skill">Switches</span>
-<span class="cv-skill">Access Points</span>
-
-<span class="cv-skill">Hardware</span>
-<span class="cv-skill">Software</span>
-
-<span class="cv-skill">Excel</span>
-<span class="cv-skill">Power BI</span>
-
-<span class="cv-skill">Reportes</span>
-<span class="cv-skill">Documentación Técnica</span>
-
-</div>
-
-</div>
-
-
-<div>
-
-
-<div class="cv-section-title">
-FORMACIÓN ACADÉMICA
-</div>
-
-
-<div class="cv-education">
-
-<strong>
-Licenciatura en Sistemas Computacionales
-</strong>
-
-<br>
-
-UDGVirtual · 2022–2024 · Egresada
-
-</div>
-
-
-<div class="cv-education">
-
-<strong>
-Tecnólogo Profesional en Sistemas Informáticos
-</strong>
-
-<br>
-
-Escuela Politécnica de Guadalajara · 2014–2018
-
-</div>
-
-
-<div class="cv-section-title">
-CERTIFICACIONES
-</div>
-
-
-<div class="cv-cert">
-Certified Specialist Networking Solution & UCM
-— Grandstream
-</div>
-
-<div class="cv-cert">
-CCNA Routing & Switching — Cisco ·
-Módulos de Formación
-</div>
-
-<div class="cv-cert">
-UML — Análisis y Diseño Orientado a Objetos
-</div>
-
-<div class="cv-cert">
-Sistemas de Bases de Datos
-</div>
-
-<div class="cv-cert">
-Atención y Servicio al Cliente
-</div>
-
-
-<div class="cv-section-title">
-ÁREAS PROFESIONALES
-</div>
-
-<p>
-Soporte Técnico · Help Desk · Service Desk ·
-Infraestructura TI · Redes · Telecomunicaciones ·
-Telefonía IP · VoIP · Operaciones · Análisis de Datos ·
-Soporte de Hardware y Software
-</p>
-
-
-</div>
-
-</div>
-
-
-<div class="cv-footer">
-
-MAYRA ELIZABETH BARBOSA SALAS
-· INGENIERA EN SISTEMAS COMPUTACIONALES
-· GUADALAJARA, JALISCO
-
-</div>
-
-</div>
-
 
 <script>
-
-/* =====================================================
-   TERMINAL / BOOT
-===================================================== */
-
-const terminalScripts = [
-
-{
-text:"mayra@sysadmin:~$ init_profile --load",
-type:"term-prompt",
-speed:28
-},
-
-{
-text:"[OK] Verificando interfaces de red y gateways...",
-type:"term-info",
-speed:22
-},
-
-{
-text:"[OK] Cargando modulos: MikroTik, Grandstream UCM, VoIP...",
-type:"term-ok",
-speed:22
-},
-
-{
-text:"[OK] Detectando experiencia profesional........ 10+ YEARS",
-type:"term-info",
-speed:20
-},
-
-{
-text:"[OK] Infraestructura administrada.............. 600+ SITES",
-type:"term-ok",
-speed:20
-},
-
-{
-text:"[OK] Telecom / VoIP / Networking.............. ONLINE",
-type:"term-sys",
-speed:20
-},
-
-{
-text:"[OK] Data Analytics / Power BI................ ONLINE",
-type:"term-info",
-speed:20
-},
-
-{
-text:"[OK] Technical Support........................ ACTIVE",
-type:"term-ok",
-speed:20
-},
-
-{
-text:"[OK] Despliegues operativos enlazados (600+ sitios).",
-type:"term-info",
-speed:20
-},
-
-{
-text:"[OK] Usuario autorizado: Mayra Elizabeth Barbosa Salas",
-type:"term-sys",
-speed:20
-},
-
-{
-text:"[OK] Perfil profesional cargado correctamente.",
-type:"term-ok",
-speed:20
-},
-
-{
-text:"ACCESO AUTORIZADO — Desplegando interfaz...",
-type:"term-ok",
-speed:25
-}
-
+const BOOT_STEPS = [
+    { prefix: "$", label: "Conectando workspace remoto",       badge: "SSH · OK",     type: "cmd",  speed: 42, pause: 780 },
+    { prefix: "▸", label: "Cargando doble formación TI",        badge: "LIC + TSU",    type: "item", speed: 36, pause: 620 },
+    { prefix: "▸", label: "Indexando Python, JS, SQL & VBA",    badge: "STACK OK",     type: "item", speed: 36, pause: 620 },
+    { prefix: "▸", label: "Verificando drivers, updates & NMP", badge: "L1–L3 OK",     type: "item", speed: 36, pause: 650 },
+    { prefix: "→", label: "Abriendo portafolio remoto",         badge: "LISTO",        type: "done", speed: 40, pause: 1050 }
 ];
 
+const termEl = document.getElementById("terminal");
+const bootEl = document.getElementById("boot");
+const barEl = document.getElementById("boot-bar");
+const statusEl = document.getElementById("boot-status");
+const percentEl = document.getElementById("boot-percent");
+const portEl = document.getElementById("portfolio");
 
-let bootCompleted = false;
+let bootToken = 0, finished = false, currentPct = 0, targetPct = 0, rafId = null;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-const bootContainer =
-document.getElementById("boot");
-
-const termBox =
-document.getElementById("terminal");
-
-const portfolioBox =
-document.getElementById("portfolio");
-
-
-function sleep(ms){
-
-return new Promise(
-resolve => setTimeout(resolve,ms)
-);
-
+function animateProgress(){
+    const diff = targetPct - currentPct;
+    if (Math.abs(diff) > 0.15){
+        currentPct += diff * 0.12;
+        if (barEl) barEl.style.transform = `scaleX(${currentPct / 100})`;
+        if (percentEl) percentEl.textContent = `${Math.round(currentPct)}%`;
+        rafId = requestAnimationFrame(animateProgress);
+    } else {
+        currentPct = targetPct;
+        if (barEl) barEl.style.transform = `scaleX(${currentPct / 100})`;
+        if (percentEl) percentEl.textContent = `${Math.round(currentPct)}%`;
+        rafId = null;
+    }
 }
 
+function setProgress(pct, text){
+    targetPct = Math.max(0, Math.min(100, pct));
+    if (statusEl && text) statusEl.textContent = text;
+    if (!rafId) rafId = requestAnimationFrame(animateProgress);
+}
+
+async function typeText(el, text, speed, token){
+    for (const ch of text){
+        if (token !== bootToken || finished) return false;
+        el.textContent += ch;
+        await sleep(speed + Math.random() * 14);
+    }
+    return true;
+}
+
+async function runBoot(){
+    const token = ++bootToken;
+    finished = false; currentPct = 0; targetPct = 0;
+    termEl.innerHTML = "";
+    if (barEl) barEl.style.transform = "scaleX(0)";
+    if (percentEl) percentEl.textContent = "0%";
+    if (statusEl) statusEl.textContent = "Inicializando entorno...";
+
+    const cursor = document.createElement("span");
+    cursor.className = "terminal-cursor";
+    await sleep(600);
+
+    for (let i = 0; i < BOOT_STEPS.length; i++){
+        if (token !== bootToken || finished) return;
+        const step = BOOT_STEPS[i];
+        const pct = Math.round(((i + 1) / BOOT_STEPS.length) * 100);
+
+        const row = document.createElement("div"); row.className = "term-line";
+        const left = document.createElement("div"); left.className = "term-left";
+        const prefix = document.createElement("span"); prefix.className = "term-prefix"; prefix.textContent = step.prefix;
+        const textSpan = document.createElement("span");
+        textSpan.className = step.type === "cmd" ? "term-cmd" : step.type === "done" ? "term-accent" : "";
+        left.append(prefix, textSpan, cursor);
+
+        const badge = document.createElement("span"); badge.className = "term-badge"; badge.textContent = step.badge;
+        row.append(left, badge); termEl.appendChild(row);
+
+        setProgress(Math.max(5, pct - 10), `${step.label}...`);
+        if (!await typeText(textSpan, step.label, step.speed, token)) return;
+
+        await sleep(200);
+        badge.classList.add("show");
+        setProgress(pct, step.type === "done" ? "Entorno listo" : `${step.label} — OK`);
+        termEl.scrollTop = termEl.scrollHeight;
+        await sleep(step.pause);
+    }
+    if (token !== bootToken || finished) return;
+    finishBoot();
+}
 
 function finishBoot(){
-
-if(bootCompleted) return;
-
-bootCompleted = true;
-
-if(bootContainer)
-bootContainer.classList.add("hidden");
-
-if(portfolioBox)
-portfolioBox.classList.add("ready");
-
-window.scrollTo(0,0);
-
+    if (finished) return;
+    finished = true; bootToken++;
+    setProgress(100, "Sesión iniciada");
+    bootEl.classList.add("hidden");
+    portEl.classList.add("ready");
 }
-
-
-async function startBootAnimation(){
-
-if(!termBox){
-
-finishBoot();
-
-return;
-
-}
-
-termBox.innerHTML = "";
-
-bootCompleted = false;
-
-if(bootContainer)
-bootContainer.classList.remove("hidden");
-
-if(portfolioBox)
-portfolioBox.classList.remove("ready");
-
-
-const cursor =
-document.createElement("span");
-
-cursor.className =
-"terminal-cursor";
-
-cursor.textContent = "█";
-
-
-for(const step of terminalScripts){
-
-if(bootCompleted)
-return;
-
-
-const row =
-document.createElement("div");
-
-row.className =
-"term-line " + step.type;
-
-termBox.appendChild(row);
-
-termBox.appendChild(cursor);
-
-
-for(let i=0;i<step.text.length;i++){
-
-if(bootCompleted)
-return;
-
-row.textContent +=
-step.text[i];
-
-await sleep(step.speed);
-
-}
-
-await sleep(70);
-
-}
-
-await sleep(250);
-
-finishBoot();
-
-}
-
 
 function restartBoot(){
-
-bootCompleted = false;
-
-startBootAnimation();
-
+    finished = false;
+    portEl.classList.remove("ready");
+    bootEl.classList.remove("hidden");
+    runBoot();
 }
 
-
-if(document.readyState === "loading"){
-
-document.addEventListener(
-"DOMContentLoaded",
-startBootAnimation
-);
-
-}else{
-
-startBootAnimation();
-
+async function copyEmail(btn){
+    const email = "mayra.barbosa1988@gmail.com";
+    const original = btn.textContent;
+    try {
+        await navigator.clipboard.writeText(email);
+        btn.textContent = "✓ Correo copiado";
+    } catch {
+        const tmp = document.createElement("textarea");
+        tmp.value = email; tmp.style.position = "fixed"; tmp.style.opacity = "0";
+        document.body.appendChild(tmp); tmp.select(); document.execCommand("copy");
+        document.body.removeChild(tmp);
+        btn.textContent = "✓ Correo copiado";
+    }
+    setTimeout(() => btn.textContent = original, 2200);
 }
 
-
-/* Seguridad:
-   evita que la terminal se quede trabada */
-
-setTimeout(()=>{
-
-if(!bootCompleted)
-finishBoot();
-
-},7000);
-
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) finishBoot();
+else runBoot();
 </script>
 
 </body>
